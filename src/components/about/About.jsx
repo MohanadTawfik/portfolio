@@ -1,0 +1,171 @@
+import { motion } from "framer-motion";
+import { useTranslation } from "react-i18next";
+import { Quote, MapPin, Languages, GraduationCap, Trophy } from "lucide-react";
+import GlassCard from "../ui/GlassCard.jsx";
+import SectionHeader from "../ui/SectionHeader.jsx";
+import { Section } from "../layout/Section.jsx";
+import { profile } from "../../data/profile.js";
+import { useStagger, useStaggerItem, VIEWPORT } from "../../lib/motion.js";
+
+/**
+ * About as a Bento composition — no wall of text. Real blocks only:
+ * introduction · engineering differentiator · focus areas · education ·
+ * national award · languages · location.
+ */
+export default function About() {
+  const { t } = useTranslation();
+  const parent = useStagger(0.1, 0.05);
+  const item = useStaggerItem();
+  const focus = t("about.focus", { returnObjects: true });
+
+  return (
+    <Section id="about" labelledBy="about-title" pad="py-20 md:py-28">
+      <SectionHeader
+        id="about-title"
+        eyebrow={t("about.label")}
+        title={t("about.title")}
+      />
+
+      <motion.div
+        variants={parent}
+        initial="hidden"
+        whileInView="show"
+        viewport={VIEWPORT}
+        className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-12"
+      >
+        {/* Personal introduction */}
+        <motion.div variants={item} className="lg:col-span-7">
+          <GlassCard className="flex h-full flex-col justify-between p-8 md:p-10">
+            <div>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-3">
+                {t("about.label")}
+              </p>
+              <p className="mt-5 text-lg leading-relaxed text-ink-2 md:text-xl md:leading-relaxed">
+                {t("about.intro")}
+              </p>
+              <p className="mt-5 text-base leading-relaxed text-ink-2">
+                {t("about.intro2")}
+              </p>
+            </div>
+            <div className="mt-8 flex items-center gap-4 border-t border-white/5 pt-7">
+              <span className="flex h-11 w-11 items-center justify-center rounded-full border border-line bg-gradient-to-b from-accent-soft to-transparent font-display text-sm font-bold text-accent-light">
+                {profile.initials}
+              </span>
+              <div>
+                <p className="text-sm font-semibold text-ink">{profile.name}</p>
+                <p className="text-sm text-ink-3">{t("footer.role")}</p>
+              </div>
+            </div>
+          </GlassCard>
+        </motion.div>
+
+        {/* What sets my engineering apart */}
+        <motion.div variants={item} className="lg:col-span-5">
+          <GlassCard variant="flat" className="flex h-full flex-col p-8 md:p-10">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-3">
+              {t("about.philosophyLabel")}
+            </p>
+            <Quote aria-hidden="true" size={26} className="mt-6 text-accent/70" />
+            <p className="mt-4 text-lg leading-relaxed text-ink">
+              {t("about.philosophy")}
+            </p>
+          </GlassCard>
+        </motion.div>
+
+        {/* What I focus on */}
+        <motion.div variants={item} className="lg:col-span-7">
+          <GlassCard variant="flat" className="h-full p-8 md:p-10">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-3">
+              {t("about.focusLabel")}
+            </p>
+            <ul className="mt-7 flex flex-wrap gap-3">
+              {(Array.isArray(focus) ? focus : []).map((label) => (
+                <li
+                  key={label}
+                  className="rounded-full border border-line bg-white/[0.03] px-5 py-2.5 text-sm font-medium text-ink-2 transition-colors duration-300 hover:border-accent/40 hover:text-ink"
+                >
+                  {label}
+                </li>
+              ))}
+            </ul>
+          </GlassCard>
+        </motion.div>
+
+        {/* Education */}
+        <motion.div variants={item} className="lg:col-span-5">
+          <GlassCard variant="flat" className="h-full p-8 md:p-10">
+            <div className="flex items-center gap-4">
+              <span className="icon-bubble">
+                <GraduationCap size={20} aria-hidden="true" />
+              </span>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-3">
+                {t("about.educationLabel")}
+              </p>
+            </div>
+            <h3 className="mt-6 font-display text-xl font-semibold text-ink">
+              {t("about.degree")}
+            </h3>
+            <p className="mt-2 text-sm leading-relaxed text-ink-2">
+              {t("about.university")}
+            </p>
+            <p className="mt-1.5 text-sm text-ink-3">{t("about.specialization")}</p>
+            <p className="mt-3 text-xs font-medium tracking-wide text-accent-light">
+              {t("about.eduPeriod")}
+            </p>
+          </GlassCard>
+        </motion.div>
+
+        {/* National recognition */}
+        <motion.div variants={item} className="lg:col-span-5">
+          <GlassCard variant="flat" className="h-full p-8 md:p-10">
+            <div className="flex items-center gap-4">
+              <span className="icon-bubble">
+                <Trophy size={20} aria-hidden="true" />
+              </span>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-3">
+                {t("about.awardLabel")}
+              </p>
+            </div>
+            <h3 className="mt-6 font-display text-xl font-semibold leading-snug text-ink">
+              {t("about.awardTitle")}
+            </h3>
+            <p className="mt-2 text-sm leading-relaxed text-ink-3">
+              {t("about.awardMeta")}
+            </p>
+          </GlassCard>
+        </motion.div>
+
+        {/* Languages */}
+        <motion.div variants={item} className="lg:col-span-3">
+          <GlassCard variant="flat" className="flex h-full flex-col justify-between p-6 md:p-7">
+            <span className="icon-bubble">
+              <Languages size={20} aria-hidden="true" />
+            </span>
+            <div className="mt-8">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-3">
+                {t("about.languagesLabel")}
+              </p>
+              <p className="mt-2 text-sm font-medium text-ink">{t("about.langArabic")}</p>
+              <p className="mt-1.5 text-sm font-medium text-ink">{t("about.langEnglish")}</p>
+            </div>
+          </GlassCard>
+        </motion.div>
+
+        {/* Location */}
+        <motion.div variants={item} className="md:col-span-2 lg:col-span-4">
+          <GlassCard variant="flat" className="flex h-full flex-col justify-between p-6 md:p-7">
+            <span className="icon-bubble">
+              <MapPin size={20} aria-hidden="true" />
+            </span>
+            <div className="mt-8">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-3">
+                {t("about.locationLabel")}
+              </p>
+              <p className="mt-2 text-sm font-medium text-ink">{profile.location}</p>
+            </div>
+          </GlassCard>
+        </motion.div>
+      </motion.div>
+    </Section>
+  );
+}

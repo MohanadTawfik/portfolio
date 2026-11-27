@@ -1,0 +1,167 @@
+# Phase 2–3 — Virtual Team Review & Design Decisions
+
+## 1. Cross-functional review — final consensus
+
+| Specialist | Decision they owned |
+|------------|---------------------|
+| UX/UI Director | Section order fixed to the recruiter scan path: Hero → Trust → About → Expertise → Projects → Experience → Credentials → Contact; nav mirrors it exactly (6 items + Résumé). |
+| Product Designer | Bento grids per section with explicit span maps in data files; every card is scannable in ≤3 seconds; guidance copy reads as instruction, never as fake achievement. |
+| Visual/Art Director | Premium Dark Spatial identity: near-black surfaces, glass only on chrome/featured surfaces, one lavender accent, oversized Space Grotesk display type. |
+| Design System Specialist | All values tokenized in `@theme` (colors, radii, shadows, easing, container); no magic numbers in components. |
+| Frontend Architect | React 19 + Vite 8 + Tailwind 4 + Framer Motion 14 + react-i18next; content (`src/data`) fully separated from UI (`src/components`); no other dependencies. |
+| Senior Developer | JS(X) over TS to keep the maintenance surface minimal for a content-focused owner; lucide brand icons replaced by two inline SVGs (lucide v1 dropped brand glyphs). |
+| Accessibility Specialist | Skip link, semantic landmarks with `aria-labelledby`, focus-visible rings, labeled form with `aria-invalid`/`aria-describedby`, honeypot hidden from AT, reduced-motion collapse, `rtl-flip` for directional glyphs. |
+| Performance Engineer | Zero images in the critical path (CSS-only project artwork); `whileInView` + `once:true` reveals; no WebGL/video/marquee; fonts preconnected with `display=swap`; total JS ≈ 157 KB gz. |
+| SEO/GEO Specialist | Static meta + Person/WebSite JSON-LD in `index.html`, sitemap + robots, natural-language capability copy (no keyword stuffing), Arabic `hreflang`-ready via `lang` switching. |
+| QA Engineer | Verified in headless Chromium at 1440/375: structure, overflow, menu, validation, RTL. One real bug found and fixed (nowrap `truncate` min-content overflow at 375px). |
+| Security Reviewer | No secrets in client; honeypot + no inline handlers; `noopener noreferrer` + `_blank` on all external links; mailto fallback instead of a key-bearing form service; CSP/header recipes documented for hosts. |
+| Recruiter | First screen answers who/what/stack/next-step in one glance; Résumé CTA persistent in nav; contact channels duplicated (cards + footer + strip). |
+| Hiring Manager | Projects told as Problem → Approach → Outcome; technologies honest chips, no fabricated percentages; credentials verifiable when links exist. |
+| End User | Language switch persisted, RTL fully mirrored, form works without a backend (mailto draft), nothing animates before it is readable. |
+
+### Where priorities conflicted, and how they were resolved
+
+| Conflict | Parties | Final decision | Why |
+|----------|---------|----------------|-----|
+| Rich 3D atmosphere vs. performance budget | Visual Director ↔ Performance Engineer | CSS aurora + radial gradients + noise; **no** WebGL, video, or heavy 3D assets | The references' depth comes from light and blur, which gradients reproduce; saving ~1–3 MB of payload protects LCP on mobile |
+| Cinematic entrances vs. instant content | Motion ↔ UX/Accessibility | Reveal ≤ 0.7 s, fade+slide only, `once:true`, `MotionConfig reducedMotion="user"` + CSS kill-switch | Content is never withheld from users who dislike or can't run motion |
+| React SPA vs. SEO's static-HTML preference | Frontend Architect ↔ SEO | SPA, but ALL meta/JSON-LD static in `index.html`; single-file `build:single` for portability | Keeps the brief's required stack; crawlers still read complete head metadata |
+| Full-width Bento everywhere vs. mobile readability | Product Designer ↔ QA | Desktop keeps asymmetric spans; md/mobile collapse to 1–2 columns with re-flowed chip rows | Bento is a desktop luxury, not a mobile constraint |
+| Form with no backend vs. conversion | Security ↔ Recruiter | Honeypot + validated form; `FORM_ENDPOINT` hook (Formspree/Netlify) or mailto fallback, with the fallback disclosed in-UI | Honest, secure, and still converts without shipping secrets |
+| `SAMPLE` badges vs. polished look | Integrity rule ↔ Visual Director | Keep muted badges on template slots | The brief's no-fabrication rule outranks aesthetics; badges disappear the moment real data lands |
+
+## 2. Final visual language (Phase 3–13 encoded)
+
+**Dark Luxury × Glassmorphic Bento × Spatial UI × Soft 3D atmosphere × Minimal typography**
+— black/charcoal foundation + white type + single lavender accent + glass chrome + restrained motion.
+
+### 2.1 Color system (90 / 7 / 3 rule)
+
+| Token | Value | Role |
+|-------|-------|------|
+| `--color-base` | `#050505` | page background |
+| `--color-base-2` | `#080808` | secondary background (project art) |
+| `--color-surface` / `--color-elevated` | `#101010` / `#141414` | surfaces |
+| `--color-line` | `rgba(255,255,255,0.10)` | hairline borders |
+| `--color-ink` / `ink-2` / `ink-3` / `ink-4` | `#F5F5F5` / `#A1A1A1` / `#6B6B6B` / `#444444` | type hierarchy |
+| `--color-accent` / `accent-light` / `accent-soft` | `#8B5CF6` / `#A78BFA` / `rgba(139,92,246,0.12)` — refined pass (see addendum) | the one accent (eyebrows, icons, glows, primary CTA) |
+| `--color-success` / `--color-error` | `#34D399` / `#FF5C5C` | functional states only |
+
+Contrast: `ink` on `base` ≈ 17.9:1, `ink-2` ≈ 9.6:1, `ink-3` ≈ 4.6:1 (AA for its sizes); primary CTA pairs near-black text on `accent-light` (≈ 9:1).
+
+### 2.2 Typography
+
+| Level | Spec |
+|-------|------|
+| Display | Space Grotesk 600/700, tracking `-0.02em`, hero clamp 48→84px, section titles 36→48px |
+| Body | Inter 400/500, 15–18px, line-height 1.6–1.75 |
+| Labels | 11–12px uppercase, `letter-spacing 0.14–0.16em` |
+| Arabic | IBM Plex Sans Arabic 400–700 replaces both stacks under `[dir="rtl"]`; Latin letter-spacing reset to 0 |
+| Rule | max two families per language; numbers/dates stay Latin in AR |
+
+### 2.3 Space · Shape · Depth
+
+- Spacing: Tailwind 4px base scale; sections `py-20 md:py-28`, card padding 24–40px, grid gap 24px.
+- Radius: sm 12 · md 16 · lg 20 · xl 24 (cards) · 2xl 28 · 3xl 36 · pill 999.
+- Shadows: soft `0 10px 40px rgba(0,0,0,.25)` · elevated `0 20px 70px rgba(0,0,0,.35)` · glow `0 0 80px rgba(169,112,255,.10)`.
+- Glass: `rgba(255,255,255,0.04–0.05)` + `blur(20–24px)` + 1px hairline + inner top highlight — on nav, badges, cards, form, menu overlay only.
+- Atmosphere: fixed backdrop layer — two radial accent gradients, two drifting aurora blobs (110px blur, 36–48s), SVG grain at 5%, bottom vignette.
+
+### 2.4 Motion system
+
+| Effect | Spec |
+|--------|------|
+| Section reveal | fade + 26px rise, 0.65–0.7s, `cubic-bezier(0.22,1,0.36,1)`, stagger 0.08–0.1s, `once` |
+| Card hover | −4px lift + border brighten + cursor-following accent glow (`.card-glow` via `--mx/--my`) |
+| Buttons | lift + glow intensification, 0.35s |
+| Nav | blur/opacity intensify after 24px scroll; scroll-spy active pill |
+| Ambient | aurora drift, 7s float on hero chips, 2.4s status pulse |
+| Reduced motion | variants collapse to opacity-only no-ops + global CSS kill-switch |
+
+### 2.5 Layout system
+
+Container `max-w-site` = 1216px, gutters 20/32px. Bento spans:
+
+| Section | Grid (lg) |
+|---------|-----------|
+| Hero | `1.15fr / 0.85fr` split, photo in glass frame + floating chips |
+| Trust strip | full-width hairline band |
+| About | 7/5 split, then 7 + (3+2 mini-cards) |
+| Expertise | 6-col: 3+3 / 2+2+2 |
+| Projects | featured 2-col case card → 2-col Bento → full-width GitHub band |
+| Experience | timeline rail + 12-col cards |
+| Credentials | full-width education + 3 cert slots (one dashed growth slot) |
+| Contact | `1fr / 1.1fr`: channels ↔ form |
+
+## 3. What was deliberately NOT done
+
+- No Royal Blue (explicitly retired per brief).
+- No neon/cyberpunk gradients, no crypto-style glass rain.
+- No fabricated metrics, testimonials, client logos, GitHub stats, or skill-percentage bars.
+- No stock photos — monogram until a real portrait exists.
+- No heavy 3D/WebGL/video backgrounds.
+- No third-party trackers/analytics scripts.
+
+---
+
+## Addendum — real-content migration (second pass)
+
+The first pass shipped a correct design system with clearly-marked sample slots.
+The second pass migrated the site to **100% real content** scraped from the live
+portfolio (mohanadtawfik.lovable.app) without changing the design language:
+
+- **Data layer**: profile, 8 projects (real links/statuses/metric badges), 5 roles,
+  5 skill categories with the exact stacks, degree + award + 5 certifications,
+  6 public GitHub repositories with localized descriptions and update dates.
+- **Bilingual fidelity**: the complete EN/AR copy of the original site was mapped
+  into the i18n dictionaries verbatim (including Arabic repo descriptions); the
+  Arabic hero renders the name in Arabic script (مهند توفيق سلطان عبدالعزيز).
+- **New sections driven by real content**: hero proof-stat band (6+ / 15+ / 100% /
+  40% — the owner's published metrics), About education + national-award cards,
+  a dedicated GitHub section (contribution graph, live public stats with graceful
+  403 fallback, six repo cards), project category filters with live counts.
+- **Real portrait**: the original site's WebP portrait (720×900, 38 KB) replaces
+  the monogram; hero frame treatment unchanged.
+- **Removed**: all `sample` flags and badges, the dashed "add credential" slot,
+  the placeholder navbar CV button (replaced by the original site's "Hire Me" CTA;
+  Download CV lives in the hero and goes live once `public/cv.pdf` exists).
+- **Still honest**: confidential projects render a "Confidential source" note;
+  private repositories are never linked; GitHub numbers show "—" + fallback notice
+  when the public API rate-limits.
+
+---
+
+## Addendum — final visual refinement pass
+
+A dedicated audit against the Framer benchmark produced these refinements
+(design language unchanged; no content or functionality touched):
+
+- **Accent recalibrated to `#8B5CF6`** (violet-500) with `#A78BFA` as the light
+  variant — the previous `#A970FF` family read pastel. Violet is now budgeted:
+  primary CTAs, active/selected states, small indicators (icon bubbles, timeline
+  head, pulse dots, metric chips, focus rings). ~85% dark neutral / 10% white /
+  5% accent light.
+- **Section eyebrows went neutral** — violet pills on every section header
+  over-colored the page; they are now dark hairline pills like the reference's
+  section badges.
+- **Three-surface hierarchy**: `GlassCard` gained `variant="flat"` (solid
+  `#101010` + hairline + inset top-light sheen). Glass stays on the navbar,
+  About intro, featured project card, WhatsApp CTA and the contact form;
+  everything else (supporting projects, GitHub band/repos, skills, experience
+  timeline, credentials, contact channels) is now flat — depth without wash.
+- **Projects bento**: the last supporting card completes the final row as a
+  wide card (art left / content right) instead of leaving an orphan tile; the
+  featured card's artwork fills its column (`ProjectVisual fill` mode).
+- **Atmosphere strengthened**: three large low-opacity violet radial fields
+  (7.5% / 5% / 4.5%) replace the two dim ones — light leaking into the
+  environment rather than neon.
+- **Typography/color details**: hero stat values are white (not violet);
+  status/period badges neutral with violet reserved for the metric chip;
+  `--color-ink-*` re-anchored to the brief's neutrals (#F5F5F5 / #A3A3A3 /
+  #737373); borders unified at `rgba(255,255,255,0.08)`.
+- **Responsive bug found & fixed**: the new nested flex wrappers inside project
+  cards raised the grid's intrinsic min-content, blowing the bento track out by
+  up to 131px below 414px — fixed with `min-w-0` on the grid items; verified
+  0px overflow at 320 / 375 / 414 / 768 / 1024 / 1280 / 1440.
+- Contribution graph URL updated to the accent color (`ghchart.rshah.org/8b5cf6`),
+  OG card regenerated in the new palette.

@@ -1,0 +1,243 @@
+import { useMemo, useState } from "react";
+import { motion } from "framer-motion";
+import { AnimatePresence } from "framer-motion";
+import { useTranslation } from "react-i18next";
+import { ExternalLink, Lock } from "lucide-react";
+import { Github } from "../ui/BrandIcons.jsx";
+import GlassCard from "../ui/GlassCard.jsx";
+import Button from "../ui/Button.jsx";
+import SectionHeader from "../ui/SectionHeader.jsx";
+import { Section } from "../layout/Section.jsx";
+import ProjectVisual from "./ProjectVisual.jsx";
+import { projects } from "../../data/projects.js";
+import { useStagger, useStaggerItem, VIEWPORT } from "../../lib/motion.js";
+
+/**
+ * Selected projects — curated product showcase with category filters,
+ * status/metric badges and real links only. Confidential work renders a muted
+ * note instead of dead CTAs; private repositories are never linked.
+ */
+export default function Projects() {
+  const { t } = useTranslation();
+  const parent = useStagger(0.1, 0.05);
+  const item = useStaggerItem();
+  const [filter, setFilter] = useState("all");
+
+  const filters = useMemo(() => {
+    const order = ["all", "ai", "erp", "fullstack", "mobile"];
+    return order
+      .map((key) => ({
+        key,
+        count: key === "all" ? projects.length : projects.filter((p) => p.category === key).length,
+      }))
+      .filter((f) => f.key === "all" || f.count > 0);
+  }, []);
+
+  const featured = projects.find((p) => p.featured);
+  const rest = projects
+    .filter((p) => !p.featured)
+    .filter((p) => filter === "all" || p.category === filter);
+
+  const renderLinks = (links, confidential) => {
+    if (links?.demo || links?.repo) {
+      return (
+        <div className="mt-8 flex flex-wrap items-center gap-3">
+          {links?.demo ? (
+            <Button
+              variant="outline"
+              href={links.demo}
+              target="_blank"
+              rel="noopener noreferrer"
+              icon={ExternalLink}
+            >
+              {t("projects.demo")}
+            </Button>
+          ) : null}
+          {links?.repo ? (
+            <Button
+              variant="ghost"
+              href={links.repo}
+              target="_blank"
+              rel="noopener noreferrer"
+              icon={Github}
+            >
+              {t("projects.source")}
+            </Button>
+          ) : null}
+        </div>
+      );
+    }
+    if (confidential) {
+      return (
+        <p className="mt-8 inline-flex items-center gap-2 rounded-full border border-dashed border-line px-4 py-2 text-xs font-medium text-ink-3">
+          <Lock size={13} aria-hidden="true" />
+          {t("projects.confidential")}
+        </p>
+      );
+    }
+    return null;
+  };
+
+  return (
+    <Section id="projects" labelledBy="projects-title" pad="py-20 md:py-28">
+      <SectionHeader
+        id="projects-title"
+        eyebrow={t("projects.label")}
+        title={t("projects.title")}
+        subtitle={t("projects.subtitle")}
+      />
+
+      {/* Category filters (counts computed from real data) */}
+      <div className="mt-10 flex flex-wrap gap-2.5" role="group" aria-label={t("projects.label")}>
+        {filters.map(({ key, count }) => (
+          <button
+            key={key}
+            type="button"
+            onClick={() => setFilter(key)}
+            aria-pressed={filter === key}
+            className={`inline-flex items-center gap-2 rounded-full border px-4.5 py-2 text-sm font-medium transition-colors duration-300 ${
+              filter === key
+                ? "border-accent/50 bg-accent-soft text-ink"
+                : "border-line bg-white/[0.02] text-ink-3 hover:border-white/25 hover:text-ink-2"
+            }`}
+          >
+            {t(`projects.filters.${key}`)}
+            <span className="text-xs text-ink-3">{count}</span>
+          </button>
+        ))}
+      </div>
+
+      <motion.div
+        variants={parent}
+        initial="hidden"
+        whileInView="show"
+        viewport={VIEWPORT}
+        className="mt-8 grid gap-6 md:grid-cols-2"
+      >
+        {/* Featured case-study card */}
+        {featured ? (
+          <motion.div variants={item} className="min-w-0 md:col-span-2">
+            <GlassCard hover={false} className="overflow-hidden">
+              <div className="grid lg:grid-cols-2">
+                <div className="relative flex items-center border-b border-line p-6 md:p-8 lg:border-b-0 lg:border-e">
+                  <ProjectVisual variant={featured.visual} fill />
+                </div>
+
+                <div className="flex flex-col justify-center p-7 md:p-10">
+                  <div className="flex flex-wrap items-center gap-3">
+                    <span className="eyebrow py-1.5">{t("projects.featured")}</span>
+                    <span className="badge text-xs text-ink-3">
+                      {t(`projects.status.${featured.status}`)}
+                    </span>
+                    {featured.badge ? (
+                      <span className="badge border-accent/30 text-xs text-accent-light">
+                        {featured.badge}
+                      </span>
+                    ) : null}
+                  </div>
+
+                  <h3 className="mt-6 font-display text-3xl font-semibold text-ink md:text-4xl">
+                    {t(`projects.items.${featured.id}.title`)}
+                  </h3>
+                  <p className="mt-2 text-xs font-medium tracking-wide text-ink-3">
+                    {t(`projects.items.${featured.id}.period`)}
+                  </p>
+                  <p className="mt-4 text-base leading-relaxed text-ink-2">
+                    {t(`projects.items.${featured.id}.summary`)}
+                  </p>
+
+                  <ul className="mt-7 space-y-3">
+                    {(t(`projects.items.${featured.id}.highlights`, { returnObjects: true }) || []).map(
+                      (line) => (
+                        <li
+                          key={line}
+                          className="flex gap-3 text-sm leading-relaxed text-ink-2"
+                        >
+                          <span
+                            aria-hidden="true"
+                            className="mt-[0.45rem] h-1.5 w-1.5 flex-none rounded-full bg-accent/80"
+                          />
+                          {line}
+                        </li>
+                      )
+                    )}
+                  </ul>
+
+                  <ul className="mt-7 flex flex-wrap gap-2">
+                    {featured.tech.map((tech) => (
+                      <li key={tech} className="chip">
+                        {tech}
+                      </li>
+                    ))}
+                  </ul>
+
+                  {renderLinks(featured.links, featured.confidential)}
+                </div>
+              </div>
+            </GlassCard>
+          </motion.div>
+        ) : null}
+
+        {/* Supporting Bento cards — flat surfaces; last card completes the row */}
+        <AnimatePresence mode="popLayout" initial={false}>
+          {rest.map((project, idx) => {
+            const completesRow =
+              rest.length % 2 === 1 && idx === rest.length - 1 ? "md:col-span-2" : "";
+            return (
+              <motion.div
+                key={project.id}
+                variants={item}
+                layout
+                initial={{ opacity: 0, scale: 0.96 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.96 }}
+                transition={{ duration: 0.28, ease: "easeOut" }}
+                className={`${completesRow} min-w-0`}
+              >
+                <GlassCard
+                  variant="flat"
+                  className={`flex h-full flex-col p-6 md:p-7 ${completesRow ? "lg:flex-row lg:gap-10" : ""}`}
+                >
+                  <div className={`flex min-w-0 items-center ${completesRow ? "lg:w-[44%] lg:flex-none" : ""}`}>
+                    <ProjectVisual variant={project.visual} fill={Boolean(completesRow)} />
+                  </div>
+                  <div className={`flex min-w-0 flex-1 flex-col ${completesRow ? "lg:justify-center" : ""}`}>
+                    <div className={`flex flex-wrap items-center gap-2.5 ${completesRow ? "lg:pt-0 pt-6" : "pt-6"}`}>
+                      <span className="badge text-xs text-ink-3">
+                        {t(`projects.status.${project.status}`)}
+                      </span>
+                      {project.badge ? (
+                        <span className="badge border-accent/30 text-xs text-accent-light">
+                          {project.badge}
+                        </span>
+                      ) : null}
+                      <span className="badge text-xs text-ink-3">
+                        {t(`projects.items.${project.id}.period`)}
+                      </span>
+                    </div>
+                    <h3 className="mt-4 font-display text-2xl font-semibold text-ink">
+                      {t(`projects.items.${project.id}.title`)}
+                    </h3>
+                    <p className="mt-3 text-sm leading-relaxed text-ink-2">
+                      {t(`projects.items.${project.id}.summary`)}
+                    </p>
+                    <ul className="mt-5 flex flex-wrap gap-2">
+                      {project.tech.map((tech) => (
+                        <li key={tech} className="chip">
+                          {tech}
+                        </li>
+                      ))}
+                    </ul>
+                    <div className="mt-auto pt-2">
+                      {renderLinks(project.links, project.confidential)}
+                    </div>
+                  </div>
+                </GlassCard>
+              </motion.div>
+            );
+          })}
+        </AnimatePresence>
+      </motion.div>
+    </Section>
+  );
+}
