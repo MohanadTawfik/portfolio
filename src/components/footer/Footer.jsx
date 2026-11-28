@@ -65,7 +65,7 @@ export default function Footer() {
               <IconButton icon={Mail} href={`mailto:${profile.email}`} label="Email" />
               <IconButton icon={MessageCircle} href={`https://wa.me/${profile.whatsapp}`} label="WhatsApp" />
             </div>
-            <div className="mt-5">
+            <div className="mt-5 flex">
               <LanguageSwitch />
             </div>
           </div>

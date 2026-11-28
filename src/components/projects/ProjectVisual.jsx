@@ -12,7 +12,7 @@ export default function ProjectVisual({ variant = "dashboard", fill = false }) {
       aria-hidden="true"
       whileHover={{ scale: 1.04 }}
       transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-      className={`relative flex overflow-hidden rounded-xl border border-line bg-base-2 ${fill ? "h-full flex-col" : ""}`}
+      className={`relative flex w-full flex-col overflow-hidden rounded-xl border border-line bg-base-2 ${fill ? "h-full " : ""}`}
     >
       {/* Browser chrome */}
       <div className="flex items-center gap-1.5 border-b border-line bg-white/[0.03] px-4 py-2.5">

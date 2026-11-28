@@ -23,6 +23,9 @@ export const profile = {
   /** Pre-filled professional opener for the WhatsApp CTA (from the live site). */
   whatsappPrefill:
     "Hi Mohanad, I visited your portfolio and would like to discuss a role or project with you.",
+  /** Pre-filled professional openers for the WhatsApp CTA. */
+  whatsappPrefillAr:
+    "مرحباً مهند، زرت ملفك الشخصي وأرغب في مناقشة وظيفة أو مشروع معك.",
   /** Public profiles. */
   github: "https://github.com/MohanadTawfik",
   linkedin: "https://www.linkedin.com/in/mohanadtawfik",

@@ -107,7 +107,7 @@ export default function Github() {
                 loading="lazy"
                 width="828"
                 height="128"
-                className="min-w-[640px] rounded-md opacity-95"
+                className="min-w-[640px] rounded-md opacity-95 invert-[0.91] hue-rotate-180"
               />
             </div>
             {failed ? (
