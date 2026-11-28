@@ -1,4 +1,5 @@
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import { motion, useScroll, useSpring } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import { ChevronRight } from "lucide-react";
 import GlassCard from "../ui/GlassCard.jsx";
@@ -8,13 +9,21 @@ import { experience } from "../../data/experience.js";
 import { useStagger, useStaggerItem, VIEWPORT } from "../../lib/motion.js";
 
 /**
- * Experience (Phase 19): editorial timeline — role, company, period, summary,
- * concise bullets and tech chips. Measurable outcomes only, never invented.
+ * Experience (Phase 19 + scroll upgrade): editorial timeline — role, company,
+ * period, summary, concise bullets and tech chips. The rail now fills with
+ * blue light as you scroll (scroll-linked transform only, native scroll
+ * untouched). Measurable outcomes only, never invented.
  */
 export default function Experience() {
   const { t } = useTranslation();
   const parent = useStagger(0.12, 0.05);
   const item = useStaggerItem();
+  const railRef = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: railRef,
+    offset: ["start 78%", "end 55%"],
+  });
+  const fill = useSpring(scrollYProgress, { stiffness: 120, damping: 26 });
 
   return (
     <Section id="experience" labelledBy="experience-title" pad="py-20 md:py-28">
@@ -24,8 +33,13 @@ export default function Experience() {
         title={t("experience.title")}
       />
 
-      <div className="relative mt-14">
+      <div className="relative mt-14" ref={railRef}>
         <div aria-hidden="true" className="timeline-rail hidden md:block" />
+        <motion.div
+          aria-hidden="true"
+          style={{ scaleY: fill }}
+          className="timeline-rail-fill hidden md:block"
+        />
         <motion.ol
           variants={parent}
           initial="hidden"

@@ -76,9 +76,11 @@ export default function Footer() {
             © {year} {profile.name}. {t("footer.rights")}
           </p>
           <p className="order-3 sm:order-2">{t("footer.built")}</p>
-          <a href="#home" className="order-2 inline-flex items-center gap-1.5 font-medium text-ink-2 transition-colors hover:text-ink sm:order-3">
+          <a href="#home" className="top-link order-2 inline-flex items-center gap-1.5 font-medium text-ink-2 transition-colors hover:text-ink sm:order-3">
             {t("common.backToTop")}
-            <ArrowUp size={13} aria-hidden="true" />
+            <span className="btn-icon btn-icon-up">
+              <ArrowUp size={13} aria-hidden="true" />
+            </span>
           </a>
         </div>
       </Container>

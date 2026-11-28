@@ -1,18 +1,25 @@
 import { motion } from "framer-motion";
 
+import { EASE, VIEWPORT } from "../../lib/motion.js";
+
 /**
  * Abstract, decorative project artwork (Phase 22) — CSS-only "browser
  * mockups" standing in for real screenshots. When real project images exist,
  * replace <ProjectVisual/> in the card with an <img> (lazy-loaded, alt text,
  * width/height set). aria-hidden: purely illustrative.
+ *
+ * Entrance: a restrained clip-path reveal mask (brief §4). Hover: scale 1.04.
  */
 export default function ProjectVisual({ variant = "dashboard", fill = false }) {
   return (
     <motion.div
       aria-hidden="true"
+      initial={{ clipPath: "inset(5% 5% 5% 5% round 14px)", opacity: 0.4 }}
+      whileInView={{ clipPath: "inset(0% 0% 0% 0% round 12px)", opacity: 1 }}
+      viewport={VIEWPORT}
+      transition={{ duration: 0.8, ease: EASE }}
       whileHover={{ scale: 1.04 }}
-      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-      className={`relative flex w-full flex-col overflow-hidden rounded-xl border border-line bg-base-2 ${fill ? "h-full " : ""}`}
+      className={`relative flex w-full flex-col overflow-hidden rounded-xl border border-line bg-base-2 ${fill ? "h-full" : ""}`}
     >
       {/* Browser chrome */}
       <div className="flex items-center gap-1.5 border-b border-line bg-white/[0.03] px-4 py-2.5">

@@ -19,8 +19,10 @@ export default function LanguageSwitch() {
             type="button"
             onClick={() => changeLanguage(lang.code)}
             aria-pressed={active}
-            className={`rounded-full px-3 py-1.5 text-xs font-semibold transition-colors duration-300 ${
-              active ? "bg-white/10 text-ink" : "text-ink-3 hover:text-ink-2"
+            className={`rounded-full px-3 py-1.5 text-xs font-semibold transition-all duration-300 ${
+              active
+                ? "bg-accent-soft text-ink shadow-[inset_0_0_0_1px_rgba(59,130,246,0.35)]"
+                : "text-ink-3 hover:text-ink-2"
             }`}
           >
             {lang.label}

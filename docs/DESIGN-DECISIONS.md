@@ -165,3 +165,41 @@ A dedicated audit against the Framer benchmark produced these refinements
   0px overflow at 320 / 375 / 414 / 768 / 1024 / 1280 / 1440.
 - Contribution graph URL updated to the accent color (`ghchart.rshah.org/8b5cf6`),
   OG card regenerated in the new palette.
+
+---
+
+## Addendum — advanced visual / motion / interaction upgrade
+
+Brief-driven upgrade pass (20 requirements). Content, data and i18n untouched.
+
+**New motion primitives** (`src/lib/motion.js`): `usePointerFine()` gates every
+pointer-driven effect on `pointer: fine` + no reduced-motion; `useTilt(max)`
+spring-smoothed ±3.5° max tilt returning per-layer parallax values;
+`useMagnetic(3px)` CTA pull; `useBlurReveal()` cinematic hero entrance.
+
+**Spatial hero**: portrait card tilts with the pointer (±3.5°), photo layer
+translateZ 18px, floating labels counter-parallax at Z 40, dashed depth ring +
+glass orb drift counter to pointer, breathing blue halo pooled behind.
+`hero-backdrop` ambient light is animation-only (transform/opacity).
+
+**Projects**: filter row → segmented control (`.seg`) with a `layoutId`
+sliding indicator, accent count, keyboard/focus support; featured visual
+tilts ±2°; artwork enters through a clip-path reveal mask; existing
+AnimatePresence reflow kept.
+
+**System-wide**: 2px scroll-progress bar (top, RTL-aware origin); desktop
+pointer halo (one fixed element, rAF transform updates, ≤1024px off);
+Experience rail fills with glowing blue as you scroll (useScroll + spring);
+Skills cards gained editorial index numerals 01–05; GitHub repo dots use real
+github.com language colors; navbar active state is a sliding pill
+(`layoutId="nav-pill"`); all buttons drift their icons on hover
+(RTL-aware); language switch active state accent-tinted; magnetic behavior on
+primary CTAs (hero View Work, navbar Hire Me).
+
+**Tokens**: `--duration-fast/base/slow`, `--glow-whisper/soft/strong` ladder;
+`overflow-x: clip` on html so decorative depth layers never create page
+overflow (0px measured at 320/375/414/768/1024/1280/1440).
+
+**Reduced motion**: verified — halo `display:none`, scroll progress removed,
+tilt transforms none, variants collapse to static; CSS block also kills
+`.hero-halo`/`.aurora`/`.pulse-dot` animations.

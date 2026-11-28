@@ -87,7 +87,15 @@ export default function Navbar() {
               className={`nav-link ${active === item.id ? "is-active" : ""}`}
               aria-current={active === item.id ? "true" : undefined}
             >
-              {t(item.key)}
+              {active === item.id ? (
+                <motion.span
+                  layoutId="nav-pill"
+                  aria-hidden="true"
+                  className="seg-indicator"
+                  transition={{ type: "spring", stiffness: 420, damping: 38 }}
+                />
+              ) : null}
+              <span className="relative z-10">{t(item.key)}</span>
             </a>
           ))}
         </nav>
@@ -98,6 +106,7 @@ export default function Navbar() {
             variant="primary"
             href="#contact"
             icon={null}
+            magnetic
             className="hidden !px-5 !py-2.5 text-sm md:inline-flex"
           >
             {t("nav.hireMe")}
@@ -145,7 +154,7 @@ export default function Navbar() {
                       href={`#${item.id}`}
                       onClick={() => setOpen(false)}
                       className={`block rounded-xl px-4 py-4 font-display text-3xl font-semibold tracking-display transition-colors ${
-                        active === item.id ? "text-ink" : "text-ink-2 hover:text-ink"
+                        active === item.id ? "bg-accent/10 text-ink" : "text-ink-2 hover:text-ink"
                       }`}
                     >
                       {t(item.key)}

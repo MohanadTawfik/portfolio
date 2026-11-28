@@ -1,6 +1,8 @@
 import { MotionConfig } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import Backdrop from "./components/layout/Backdrop.jsx";
+import PointerHalo from "./components/layout/PointerHalo.jsx";
+import ScrollProgress from "./components/layout/ScrollProgress.jsx";
 import Navbar from "./components/navigation/Navbar.jsx";
 import Hero from "./components/hero/Hero.jsx";
 import TrustStrip from "./components/hero/TrustStrip.jsx";
@@ -19,6 +21,8 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <Backdrop />
+      <PointerHalo />
+      <ScrollProgress />
       <a href="#main" className="skip-link">
         {t("common.skip")}
       </a>

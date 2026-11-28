@@ -1,20 +1,40 @@
-import { motion } from "framer-motion";
+import { motion, useTransform } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import { ArrowDown, Download } from "lucide-react";
 import Button from "../ui/Button.jsx";
 import { profile } from "../../data/profile.js";
-import { useStagger, useStaggerItem, useFade, VIEWPORT } from "../../lib/motion.js";
+import {
+  useStagger,
+  useStaggerItem,
+  useFade,
+  useBlurReveal,
+  useTilt,
+  VIEWPORT,
+} from "../../lib/motion.js";
 
 /**
- * Hero (Phase 14/15): identity → role → value proposition → CTA ladder,
- * with a glass-framed portrait (monogram until a real photo is supplied).
- * Direction-neutral icons so the CTA row works in both LTR and RTL.
+ * Hero (Phase 14/15 + spatial upgrade): identity → role → value proposition →
+ * CTA ladder, with a pointer-aware spatial portrait composition — glass
+ * frame, layered depth objects, ambient blue light and floating capability
+ * labels. Tilt stays within ±3.5° and is disabled for touch and reduced
+ * motion. Direction-neutral icons so the CTA row works in both LTR and RTL.
  */
 export default function Hero() {
   const { t } = useTranslation();
   const parent = useStagger(0.09, 0.05);
   const item = useStaggerItem();
   const fade = useFade();
+  const title = useBlurReveal();
+
+  /* Spatial portrait: pointer-tracked tilt + per-layer parallax depth */
+  const tilt = useTilt(3.5);
+  const ringX = useTransform(tilt.px, [-0.5, 0.5], [8, -8]);
+  const ringY = useTransform(tilt.py, [-0.5, 0.5], [6, -6]);
+  const orbX = useTransform(tilt.px, [-0.5, 0.5], [-14, 14]);
+  const orbY = useTransform(tilt.py, [-0.5, 0.5], [-10, 10]);
+  const labelX = useTransform(tilt.px, [-0.5, 0.5], [-5, 5]);
+  const labelY = useTransform(tilt.py, [-0.5, 0.5], [-4, 4]);
+
   const stats = Object.values(t("hero.stats", { returnObjects: true }) || {}).filter(
     (s) => s && s.value
   );
@@ -34,7 +54,7 @@ export default function Hero() {
             </motion.p>
 
             <motion.h1
-              variants={item}
+              variants={title}
               id="hero-title"
               className="mt-7 font-display text-5xl font-semibold leading-[1.05] tracking-display text-ink sm:text-6xl md:text-7xl xl:text-[5.25rem]"
             >
@@ -50,7 +70,13 @@ export default function Hero() {
             </motion.p>
 
             <motion.div variants={item} className="mt-10 flex flex-wrap items-center gap-3.5">
-              <Button variant="primary" href="#projects" icon={ArrowDown}>
+              <Button
+                variant="primary"
+                href="#projects"
+                icon={ArrowDown}
+                iconClass="btn-icon-y"
+                magnetic
+              >
                 {t("hero.viewWork")}
               </Button>
               <Button variant="outline" href={profile.cvFile} download icon={Download}>
@@ -70,7 +96,7 @@ export default function Hero() {
                 {stats.map((s) => (
                   <div
                     key={s.label}
-                    className="rounded-2xl border border-line bg-white/[0.03] p-4 backdrop-blur-sm"
+                    className="stat-card p-4 backdrop-blur-sm"
                   >
                     <dt className="sr-only">{s.label}</dt>
                     <dd>
@@ -87,6 +113,7 @@ export default function Hero() {
             ) : null}
           </motion.div>
 
+          {/* Spatial portrait composition — depth without gimmicks */}
           <motion.div
             variants={fade}
             initial="hidden"
@@ -95,43 +122,91 @@ export default function Hero() {
             className="relative mx-auto w-full max-w-sm lg:max-w-md"
             aria-hidden={profile.photo ? undefined : true}
           >
-            <div className="card card-glow rounded-3xl p-3 shadow-elevated">
-              <div className="relative aspect-square overflow-hidden rounded-2xl border border-line bg-elevated">
-                {profile.photo ? (
-                  <img
-                    src={profile.photo}
-                    alt={t("hero.photoAlt")}
-                    width="640"
-                    height="640"
-                    className="h-full w-full object-cover"
-                  />
-                ) : (
-                  <div className="grid-pattern relative flex h-full w-full items-center justify-center">
-                    <div
-                      className="absolute inset-0"
-                      style={{
-                        background:
-                          "radial-gradient(340px 340px at 50% 42%, rgba(59,130,246,0.10), transparent 70%)",
-                      }}
-                    />
-                    <span className="relative font-display text-8xl font-bold text-ink/90 md:text-9xl">
-                      {profile.initials}
-                    </span>
-                  </div>
-                )}
-              </div>
-            </div>
-
-            <span aria-hidden="true" className="badge floaty absolute -top-4 start-6">
-              {t("hero.float1")}
-            </span>
-            <span
+            {/* Ambient blue light pooled behind the card */}
+            <div
               aria-hidden="true"
-              className="badge floaty absolute -bottom-4 end-6"
-              style={{ animationDelay: "1.4s" }}
+              className="hero-halo -inset-8"
+              style={{ background: "rgba(59, 130, 246, 0.10)" }}
+            />
+
+            {/* Layered background objects — gentle counter-parallax */}
+            <motion.div
+              aria-hidden="true"
+              style={tilt.enabled ? { x: ringX, y: ringY } : undefined}
+              className="depth-ring -right-6 -top-7 hidden h-28 w-28 sm:block"
+            />
+            <motion.div
+              aria-hidden="true"
+              style={tilt.enabled ? { x: orbX, y: orbY } : undefined}
+              className="depth-orb -bottom-7 -left-4 hidden h-16 w-16 sm:block"
+            />
+
+            <motion.div
+              {...tilt}
+              className={`perspective ${tilt.enabled ? "depth-layer" : ""}`}
+            >
+              <div
+                className="card card-glow rounded-3xl p-3 shadow-elevated"
+                style={tilt.enabled ? { transform: "translateZ(0)" } : undefined}
+              >
+                <div
+                  className="relative aspect-square overflow-hidden rounded-2xl border border-line bg-elevated"
+                  style={tilt.enabled ? { transform: "translateZ(18px)" } : undefined}
+                >
+                  {profile.photo ? (
+                    <img
+                      src={profile.photo}
+                      alt={t("hero.photoAlt")}
+                      width="640"
+                      height="640"
+                      className="h-full w-full object-cover"
+                    />
+                  ) : (
+                    <div className="grid-pattern relative flex h-full w-full items-center justify-center">
+                      <div
+                        className="absolute inset-0"
+                        style={{
+                          background:
+                            "radial-gradient(340px 340px at 50% 42%, rgba(59,130,246,0.10), transparent 70%)",
+                        }}
+                      />
+                      <span className="relative font-display text-8xl font-bold text-ink/90 md:text-9xl">
+                        {profile.initials}
+                      </span>
+                    </div>
+                  )}
+                  {/* Glass sheen over the portrait */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0"
+                    style={{
+                      background:
+                        "linear-gradient(160deg, rgba(255,255,255,0.07), transparent 32%, transparent 72%, rgba(59,130,246,0.06))",
+                    }}
+                  />
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Floating capability labels — deepest parallax layer */}
+            <motion.span
+              aria-hidden="true"
+              style={tilt.enabled ? { x: labelX, y: labelY, translateZ: 40 } : undefined}
+              className="badge absolute -top-4 start-6"
+            >
+              {t("hero.float1")}
+            </motion.span>
+            <motion.span
+              aria-hidden="true"
+              style={
+                tilt.enabled
+                  ? { x: labelX, y: labelY, translateZ: 40, animationDelay: "1.4s" }
+                  : { animationDelay: "1.4s" }
+              }
+              className="badge absolute -bottom-4 end-6"
             >
               {t("hero.float2")}
-            </span>
+            </motion.span>
           </motion.div>
         </div>
       </div>

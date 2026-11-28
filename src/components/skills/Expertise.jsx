@@ -40,7 +40,7 @@ export default function Expertise() {
         viewport={VIEWPORT}
         className="mt-14 grid gap-6 md:grid-cols-6"
       >
-        {skills.map((category) => {
+        {skills.map((category, i) => {
           const Icon = ICONS[category.icon] || Wrench;
           const copy = t(`expertise.cats.${category.id}`, { returnObjects: true });
           return (
@@ -49,14 +49,19 @@ export default function Expertise() {
               variants={item}
               className={category.span || "md:col-span-2"}
             >
-              <GlassCard variant="flat" className="h-full p-7 md:p-8">
-                <div className="flex items-center gap-4">
-                  <span className="icon-bubble">
-                    <Icon size={20} aria-hidden="true" />
+              <GlassCard variant="flat" className="group h-full p-7 md:p-8">
+                <div className="flex items-start justify-between gap-4">
+                  <div className="flex items-center gap-4">
+                    <span className="icon-bubble transition-transform duration-500 group-hover:scale-[1.06]">
+                      <Icon size={20} aria-hidden="true" />
+                    </span>
+                    <h3 className="font-display text-xl font-semibold text-ink">
+                      {copy?.title}
+                    </h3>
+                  </div>
+                  <span aria-hidden="true" className="cat-index mt-1">
+                    {String(i + 1).padStart(2, "0")}
                   </span>
-                  <h3 className="font-display text-xl font-semibold text-ink">
-                    {copy?.title}
-                  </h3>
                 </div>
                 <p className="mt-4 min-h-10 text-sm leading-relaxed text-ink-3">
                   {copy?.desc}

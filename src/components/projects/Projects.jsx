@@ -10,7 +10,7 @@ import SectionHeader from "../ui/SectionHeader.jsx";
 import { Section } from "../layout/Section.jsx";
 import ProjectVisual from "./ProjectVisual.jsx";
 import { projects } from "../../data/projects.js";
-import { useStagger, useStaggerItem, VIEWPORT } from "../../lib/motion.js";
+import { useStagger, useStaggerItem, useTilt, VIEWPORT } from "../../lib/motion.js";
 
 /**
  * Selected projects — curated product showcase with category filters,
@@ -88,22 +88,28 @@ export default function Projects() {
         subtitle={t("projects.subtitle")}
       />
 
-      {/* Category filters (counts computed from real data) */}
-      <div className="mt-10 flex flex-wrap gap-2.5" role="group" aria-label={t("projects.label")}>
+      {/* Category filters — segmented control with a sliding indicator */}
+      <div className="seg mt-10 w-fit max-w-full flex-wrap" role="group" aria-label={t("projects.label")}>
         {filters.map(({ key, count }) => (
           <button
             key={key}
             type="button"
             onClick={() => setFilter(key)}
             aria-pressed={filter === key}
-            className={`inline-flex items-center gap-2 rounded-full border px-4.5 py-2 text-sm font-medium transition-colors duration-300 ${
-              filter === key
-                ? "border-accent/50 bg-accent-soft text-ink"
-                : "border-line bg-white/[0.02] text-ink-3 hover:border-white/25 hover:text-ink-2"
-            }`}
+            className="seg-btn"
           >
-            {t(`projects.filters.${key}`)}
-            <span className="text-xs text-ink-3">{count}</span>
+            {filter === key ? (
+              <motion.span
+                layoutId="seg-indicator"
+                className="seg-indicator"
+                aria-hidden="true"
+                transition={{ type: "spring", stiffness: 420, damping: 38 }}
+              />
+            ) : null}
+            <span className="relative z-10 inline-flex items-center gap-2">
+              {t(`projects.filters.${key}`)}
+              <span className="seg-count">{count}</span>
+            </span>
           </button>
         ))}
       </div>
@@ -121,7 +127,9 @@ export default function Projects() {
             <GlassCard hover={false} className="group overflow-hidden">
               <div className="grid lg:grid-cols-2">
                 <div className="relative flex items-center border-b border-line p-6 md:p-8 lg:border-b-0 lg:border-e">
-                  <ProjectVisual variant={visibleFeatured.visual} fill />
+                  <FeaturedVisual>
+                    <ProjectVisual variant={visibleFeatured.visual} fill />
+                  </FeaturedVisual>
                 </div>
 
                 <div className="flex flex-col justify-center p-7 md:p-10">
@@ -240,5 +248,21 @@ export default function Projects() {
         </AnimatePresence>
       </motion.div>
     </Section>
+  );
+}
+
+/**
+ * Featured visual reacts subtly to the pointer (±2°) — enough to feel alive,
+ * far from gimmick territory. Static on touch and reduced motion.
+ */
+function FeaturedVisual({ children }) {
+  const tilt = useTilt(2);
+  return (
+    <motion.div
+      {...tilt}
+      className={`perspective w-full ${tilt.enabled ? "depth-layer" : ""}`}
+    >
+      {children}
+    </motion.div>
   );
 }

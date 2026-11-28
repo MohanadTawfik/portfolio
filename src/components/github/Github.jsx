@@ -11,6 +11,18 @@ import { profile } from "../../data/profile.js";
 import { githubRepos } from "../../data/repos.js";
 import { useStagger, useStaggerItem, useFadeUp, VIEWPORT } from "../../lib/motion.js";
 
+/** GitHub language identity colors (github.com palette) for the dot markers. */
+const LANG_COLORS = {
+  "C#": "#178600",
+  PHP: "#4F5D95",
+  Dart: "#00B4AB",
+  CSS: "#563d7c",
+  JavaScript: "#f1e05a",
+  Python: "#3572A5",
+  TypeScript: "#3178c6",
+  HTML: "#e34c26",
+};
+
 /**
  * GitHub (Phase 27): public activity only — live public stats from the GitHub
  * REST API when available, the contribution graph image, and the six public
@@ -150,7 +162,11 @@ export default function Github() {
                       <span className="flex items-center gap-1.5">
                         <span
                           aria-hidden="true"
-                          className="h-2.5 w-2.5 rounded-full border border-white/20 bg-white/20"
+                          className="h-2.5 w-2.5 rounded-full"
+                          style={{
+                            background: LANG_COLORS[repo.language] || "rgba(255,255,255,0.3)",
+                            boxShadow: `0 0 8px ${LANG_COLORS[repo.language] || "rgba(255,255,255,0.3)"}44`,
+                          }}
                         />
                         {repo.language}
                       </span>
