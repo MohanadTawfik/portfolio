@@ -14,9 +14,9 @@
   --color-ink-2: #a3a3a3;
   --color-ink-3: #737373;
   --color-ink-4: #5e5e5e;
-  --color-accent: #8b5cf6;
-  --color-accent-light: #a78bfa;
-  --color-accent-soft: rgba(139, 92, 246, 0.12);
+  --color-accent: #3b82f6;
+  --color-accent-light: #60a5fa;
+  --color-accent-soft: rgba(59, 130, 246, 0.12);
   --color-success: #34d399;
   --color-error: #ff5c5c;
 
@@ -36,7 +36,7 @@
   /* Shadow & depth */
   --shadow-soft: 0 10px 40px rgba(0, 0, 0, 0.25);
   --shadow-elevated: 0 20px 70px rgba(0, 0, 0, 0.35);
-  --shadow-glow: 0 0 80px rgba(139, 92, 246, 0.08);
+  --shadow-glow: 0 0 80px rgba(59, 130, 246, 0.08);
 
   /* Motion */
   --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
@@ -78,7 +78,7 @@
   }
 
   ::selection {
-    background: rgba(139, 92, 246, 0.35);
+    background: rgba(59, 130, 246, 0.35);
     color: #ffffff;
   }
 
@@ -160,7 +160,7 @@
     border-radius: inherit;
     background: radial-gradient(
       480px circle at var(--mx, 50%) var(--my, 50%),
-      rgba(139, 92, 246, 0.1),
+      rgba(59, 130, 246, 0.1),
       transparent 42%
     );
     opacity: 0;
@@ -216,7 +216,7 @@
   }
 
 
-  /* Neutral pill — violet stays out of section headers (accent budget) */
+  /* Neutral pill — blue is reserved for interactive emphasis */
   .eyebrow {
     display: inline-flex;
     align-items: center;
@@ -273,12 +273,12 @@
   .btn-primary {
     background: var(--color-accent);
     color: #ffffff;
-    box-shadow: 0 6px 28px rgba(139, 92, 246, 0.22);
+    box-shadow: 0 6px 28px rgba(59, 130, 246, 0.18);
   }
   .btn-primary:hover {
     background: var(--color-accent-light);
     transform: translateY(-2px);
-    box-shadow: 0 12px 40px rgba(139, 92, 246, 0.32);
+    box-shadow: 0 12px 40px rgba(59, 130, 246, 0.24);
   }
 
   .btn-outline {
@@ -429,7 +429,7 @@
   width: 1px;
   background: linear-gradient(
     180deg,
-    rgba(139, 92, 246, 0.45),
+    rgba(59, 130, 246, 0.45),
     rgba(255, 255, 255, 0.1) 30%,
     transparent
   );

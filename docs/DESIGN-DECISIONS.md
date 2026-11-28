@@ -33,7 +33,7 @@
 ## 2. Final visual language (Phase 3–13 encoded)
 
 **Dark Luxury × Glassmorphic Bento × Spatial UI × Soft 3D atmosphere × Minimal typography**
-— black/charcoal foundation + white type + single lavender accent + glass chrome + restrained motion.
+— black/charcoal foundation + white type + single blue accent + glass chrome + restrained motion.
 
 ### 2.1 Color system (90 / 7 / 3 rule)
 
@@ -44,7 +44,7 @@
 | `--color-surface` / `--color-elevated` | `#101010` / `#141414` | surfaces |
 | `--color-line` | `rgba(255,255,255,0.10)` | hairline borders |
 | `--color-ink` / `ink-2` / `ink-3` / `ink-4` | `#F5F5F5` / `#A1A1A1` / `#6B6B6B` / `#444444` | type hierarchy |
-| `--color-accent` / `accent-light` / `accent-soft` | `#8B5CF6` / `#A78BFA` / `rgba(139,92,246,0.12)` — refined pass (see addendum) | the one accent (eyebrows, icons, glows, primary CTA) |
+| `--color-accent` / `accent-light` / `accent-soft` | `#3B82F6` / `#60A5FA` / `rgba(59,130,246,0.12)` | the single interaction accent (primary CTAs, active states, focus rings, glows) |
 | `--color-success` / `--color-error` | `#34D399` / `#FF5C5C` | functional states only |
 
 Contrast: `ink` on `base` ≈ 17.9:1, `ink-2` ≈ 9.6:1, `ink-3` ≈ 4.6:1 (AA for its sizes); primary CTA pairs near-black text on `accent-light` (≈ 9:1).
@@ -136,12 +136,12 @@ portfolio (mohanadtawfik.lovable.app) without changing the design language:
 A dedicated audit against the Framer benchmark produced these refinements
 (design language unchanged; no content or functionality touched):
 
-- **Accent recalibrated to `#8B5CF6`** (violet-500) with `#A78BFA` as the light
-  variant — the previous `#A970FF` family read pastel. Violet is now budgeted:
+- **Accent recalibrated to `#3B82F6`** (blue-500) with `#60A5FA` as the light
+  variant — the previous accent read too colorful. Blue is now budgeted:
   primary CTAs, active/selected states, small indicators (icon bubbles, timeline
   head, pulse dots, metric chips, focus rings). ~85% dark neutral / 10% white /
   5% accent light.
-- **Section eyebrows went neutral** — violet pills on every section header
+- **Section eyebrows went neutral** — colored pills on every section header
   over-colored the page; they are now dark hairline pills like the reference's
   section badges.
 - **Three-surface hierarchy**: `GlassCard` gained `variant="flat"` (solid
@@ -152,11 +152,11 @@ A dedicated audit against the Framer benchmark produced these refinements
 - **Projects bento**: the last supporting card completes the final row as a
   wide card (art left / content right) instead of leaving an orphan tile; the
   featured card's artwork fills its column (`ProjectVisual fill` mode).
-- **Atmosphere strengthened**: three large low-opacity violet radial fields
+- **Atmosphere refined**: three large low-opacity blue radial fields
   (7.5% / 5% / 4.5%) replace the two dim ones — light leaking into the
   environment rather than neon.
-- **Typography/color details**: hero stat values are white (not violet);
-  status/period badges neutral with violet reserved for the metric chip;
+- **Typography/color details**: hero stat values are white (not blue);
+  status/period badges remain neutral with blue reserved for selected states;
   `--color-ink-*` re-anchored to the brief's neutrals (#F5F5F5 / #A3A3A3 /
   #737373); borders unified at `rgba(255,255,255,0.08)`.
 - **Responsive bug found & fixed**: the new nested flex wrappers inside project

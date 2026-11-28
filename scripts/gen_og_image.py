@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate the Open Graph card (1200x630) for the portfolio.
 
-Dark spatial aesthetic matching the site: near-black base, soft purple
+Dark spatial aesthetic matching the site: near-black base, soft blue
 glows, subtle grid, oversized display type. Placeholder identity — the
 name/role strings must be updated together with src/data/profile.js.
 """
@@ -11,11 +11,11 @@ W, H = 1200, 630
 img = Image.new("RGB", (W, H), "#050505")
 draw = ImageDraw.Draw(img)
 
-# Soft purple glows (blurred ellipses)
+# Soft blue glows (blurred ellipses)
 glow = Image.new("RGB", (W, H), "#050505")
 gd = ImageDraw.Draw(glow)
-gd.ellipse([820, -180, 1500, 320], fill=(38, 22, 74))
-gd.ellipse([-200, 380, 380, 760], fill=(32, 19, 64))
+gd.ellipse([820, -180, 1500, 320], fill=(37, 99, 235))
+gd.ellipse([-200, 380, 380, 760], fill=(59, 130, 246))
 glow = glow.filter(ImageFilter.GaussianBlur(140))
 img = Image.blend(img, glow, 0.85)
 draw = ImageDraw.Draw(img)
@@ -30,7 +30,7 @@ for y in range(0, H, 72):
 draw.rounded_rectangle([1, 1, W - 2, H - 2], radius=28, outline=(255, 255, 255, 14), width=2)
 
 # Accent bar
-draw.rounded_rectangle([80, 150, 132, 158], radius=4, fill=(139, 92, 246, 255))
+draw.rounded_rectangle([80, 150, 132, 158], radius=4, fill=(59, 130, 246, 255))
 
 def font(path, size):
     return ImageFont.truetype(path, size)
@@ -50,7 +50,7 @@ cx, cy, r = 1035, 130, 46
 draw.polygon(
     [(cx, cy - r), (cx + r * 0.28, cy - r * 0.28), (cx + r, cy), (cx + r * 0.28, cy + r * 0.28),
      (cx, cy + r), (cx - r * 0.28, cy + r * 0.28), (cx - r, cy), (cx - r * 0.28, cy - r * 0.28)],
-    fill=(167, 139, 250, 255),
+    fill=(96, 165, 250, 255),
 )
 
 out = "/home/z/my-project/work/portfolio/public/og.png"

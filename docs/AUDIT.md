@@ -32,7 +32,7 @@
 | Glass surfaces on floating chrome (pill navbar, cards) | `.nav-shell`, `.card`, `.badge` — glass reserved for hierarchy, not everywhere |
 | Oversized display typography | Space Grotesk at 48–84px hero scale (Phase 8) |
 | Bento card rhythm | About / Expertise / Projects / Credentials grids (Phase 6) |
-| Subtle single accent against neutral surfaces | One accent (now `#8B5CF6`, see addendum), ~5% usage, status colors only (Phase 4) |
+| Subtle single accent against neutral surfaces | Blue accent (`#3B82F6`) with restrained 5% usage for interaction and emphasis (Phase 4) |
 | Spatial depth via soft glows, not neon | CSS aurora blobs + radial gradients, no WebGL/video (Phase 7) |
 | Logo/trust strip pattern after hero | Capability trust strip + live profile links (Phase 16) |
 

@@ -1,5 +1,5 @@
 /**
- * Fixed atmospheric layer: large, low-opacity violet light diffusion that
+ * Fixed atmospheric layer: large, low-opacity blue light diffusion that
  * reads as light leaking into a dark environment — never as decoration.
  * Layered radial fields + two slow auroras + film grain + vignette.
  * Pure CSS, no WebGL; decorative and hidden from assistive tech.
@@ -14,19 +14,19 @@ export default function Backdrop() {
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(1300px 760px at 88% -12%, rgba(139,92,246,0.075), transparent 62%)," +
-            "radial-gradient(1000px 700px at -14% 24%, rgba(139,92,246,0.05), transparent 58%)," +
-            "radial-gradient(1200px 800px at 110% 72%, rgba(139,92,246,0.045), transparent 60%)," +
+            "radial-gradient(1300px 760px at 88% -12%, rgba(59,130,246,0.065), transparent 62%)," +
+            "radial-gradient(1000px 700px at -14% 24%, rgba(37,99,235,0.04), transparent 58%)," +
+            "radial-gradient(1200px 800px at 110% 72%, rgba(59,130,246,0.035), transparent 60%)," +
             "linear-gradient(180deg, #060606 0%, #070707 50%, #050505 100%)",
         }}
       />
       <div
         className="aurora -left-32 -top-40 h-[520px] w-[520px]"
-        style={{ background: "rgba(139,92,246,0.075)" }}
+        style={{ background: "rgba(59,130,246,0.065)" }}
       />
       <div
         className="aurora -right-48 top-[56%] h-[600px] w-[600px]"
-        style={{ background: "rgba(139,92,246,0.055)", animationDuration: "52s" }}
+        style={{ background: "rgba(37,99,235,0.045)", animationDuration: "52s" }}
       />
       <div className="noise absolute inset-0 opacity-[0.05]" />
       <div

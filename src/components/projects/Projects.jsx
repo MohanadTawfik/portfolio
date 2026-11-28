@@ -34,6 +34,7 @@ export default function Projects() {
   }, []);
 
   const featured = projects.find((p) => p.featured);
+  const visibleFeatured = filter === "all" || featured?.category === filter ? featured : null;
   const rest = projects
     .filter((p) => !p.featured)
     .filter((p) => filter === "all" || p.category === filter);
@@ -41,7 +42,7 @@ export default function Projects() {
   const renderLinks = (links, confidential) => {
     if (links?.demo || links?.repo) {
       return (
-        <div className="mt-8 flex flex-wrap items-center gap-3">
+        <div className="mt-6 flex flex-wrap items-center gap-3">
           {links?.demo ? (
             <Button
               variant="outline"
@@ -115,39 +116,39 @@ export default function Projects() {
         className="mt-8 grid gap-6 md:grid-cols-2"
       >
         {/* Featured case-study card */}
-        {featured ? (
-          <motion.div variants={item} className="min-w-0 md:col-span-2">
-            <GlassCard hover={false} className="overflow-hidden">
+        {visibleFeatured ? (
+          <motion.div variants={item} className="group min-w-0 md:col-span-2">
+            <GlassCard hover={false} className="group overflow-hidden">
               <div className="grid lg:grid-cols-2">
                 <div className="relative flex items-center border-b border-line p-6 md:p-8 lg:border-b-0 lg:border-e">
-                  <ProjectVisual variant={featured.visual} fill />
+                  <ProjectVisual variant={visibleFeatured.visual} fill />
                 </div>
 
                 <div className="flex flex-col justify-center p-7 md:p-10">
                   <div className="flex flex-wrap items-center gap-3">
                     <span className="eyebrow py-1.5">{t("projects.featured")}</span>
                     <span className="badge text-xs text-ink-3">
-                      {t(`projects.status.${featured.status}`)}
+                      {t(`projects.status.${visibleFeatured.status}`)}
                     </span>
-                    {featured.badge ? (
+                    {visibleFeatured.badge ? (
                       <span className="badge border-accent/30 text-xs text-accent-light">
-                        {featured.badge}
+                        {visibleFeatured.badge}
                       </span>
                     ) : null}
                   </div>
 
                   <h3 className="mt-6 font-display text-3xl font-semibold text-ink md:text-4xl">
-                    {t(`projects.items.${featured.id}.title`)}
+                    {t(`projects.items.${visibleFeatured.id}.title`)}
                   </h3>
                   <p className="mt-2 text-xs font-medium tracking-wide text-ink-3">
-                    {t(`projects.items.${featured.id}.period`)}
+                    {t(`projects.items.${visibleFeatured.id}.period`)}
                   </p>
                   <p className="mt-4 text-base leading-relaxed text-ink-2">
-                    {t(`projects.items.${featured.id}.summary`)}
+                    {t(`projects.items.${visibleFeatured.id}.summary`)}
                   </p>
 
                   <ul className="mt-7 space-y-3">
-                    {(t(`projects.items.${featured.id}.highlights`, { returnObjects: true }) || []).map(
+                    {(t(`projects.items.${visibleFeatured.id}.highlights`, { returnObjects: true }) || []).map(
                       (line) => (
                         <li
                           key={line}
@@ -164,14 +165,14 @@ export default function Projects() {
                   </ul>
 
                   <ul className="mt-7 flex flex-wrap gap-2">
-                    {featured.tech.map((tech) => (
+                    {visibleFeatured.tech.map((tech) => (
                       <li key={tech} className="chip">
                         {tech}
                       </li>
                     ))}
                   </ul>
 
-                  {renderLinks(featured.links, featured.confidential)}
+                  {renderLinks(visibleFeatured.links, visibleFeatured.confidential)}
                 </div>
               </div>
             </GlassCard>
@@ -196,7 +197,7 @@ export default function Projects() {
               >
                 <GlassCard
                   variant="flat"
-                  className={`flex h-full flex-col p-6 md:p-7 ${completesRow ? "lg:flex-row lg:gap-10" : ""}`}
+                  className={`group flex h-full flex-col p-6 md:p-7 ${completesRow ? "lg:flex-row lg:gap-10" : ""}`}
                 >
                   <div className={`flex min-w-0 items-center ${completesRow ? "lg:w-[44%] lg:flex-none" : ""}`}>
                     <ProjectVisual variant={project.visual} fill={Boolean(completesRow)} />

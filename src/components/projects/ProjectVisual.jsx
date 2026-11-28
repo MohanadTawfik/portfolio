@@ -1,3 +1,5 @@
+import { motion } from "framer-motion";
+
 /**
  * Abstract, decorative project artwork (Phase 22) — CSS-only "browser
  * mockups" standing in for real screenshots. When real project images exist,
@@ -6,8 +8,10 @@
  */
 export default function ProjectVisual({ variant = "dashboard", fill = false }) {
   return (
-    <div
+    <motion.div
       aria-hidden="true"
+      whileHover={{ scale: 1.04 }}
+      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
       className={`relative flex overflow-hidden rounded-xl border border-line bg-base-2 ${fill ? "h-full flex-col" : ""}`}
     >
       {/* Browser chrome */}
@@ -25,12 +29,12 @@ export default function ProjectVisual({ variant = "dashboard", fill = false }) {
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "radial-gradient(320px 180px at 30% 0%, rgba(139,92,246,0.10), transparent 70%)",
+              "radial-gradient(320px 180px at 30% 0%, rgba(59,130,246,0.10), transparent 70%)",
           }}
         />
         {variant === "mobile" ? <MobileArt /> : variant === "terminal" ? <TerminalArt /> : <DashboardArt />}
       </div>
-    </div>
+    </motion.div>
   );
 }
 
@@ -101,7 +105,7 @@ function TerminalArt() {
         ))}
         <div className="flex items-center gap-2 pt-1">
           <div className="h-2.5 w-10 rounded-full bg-accent/60" />
-          <div className="h-3 w-2 animate-pulse rounded-sm bg-accent/70" />
+          <div className="h-3 w-2 rounded-sm bg-accent/70" />
         </div>
       </div>
     </div>

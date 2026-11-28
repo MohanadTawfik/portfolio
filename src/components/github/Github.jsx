@@ -102,12 +102,12 @@ export default function Github() {
             </h3>
             <div className="mt-6 overflow-x-auto pb-2">
               <img
-                src="https://ghchart.rshah.org/8b5cf6/MohanadTawfik"
+                src="https://ghchart.rshah.org/3b82f6/MohanadTawfik"
                 alt={t("github.contributionAlt")}
                 loading="lazy"
                 width="828"
                 height="128"
-                className="min-w-[640px] rounded-md opacity-95 invert-[0.91] hue-rotate-180"
+                className="min-w-[640px] rounded-md opacity-95"
               />
             </div>
             {failed ? (

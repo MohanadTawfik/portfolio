@@ -46,7 +46,7 @@ export default function Experience() {
                   aria-hidden="true"
                   className={`absolute start-0 top-9 hidden h-3.5 w-3.5 rounded-full border-2 md:block ${
                     job.current
-                      ? "border-accent-light bg-accent shadow-[0_0_16px_rgba(139,92,246,0.45)]"
+                      ? "border-accent-light bg-accent shadow-[0_0_16px_rgba(59,130,246,0.35)]"
                       : "border-ink-4 bg-elevated"
                   }`}
                 />

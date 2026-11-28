@@ -111,7 +111,7 @@ export default function Hero() {
                       className="absolute inset-0"
                       style={{
                         background:
-                          "radial-gradient(340px 340px at 50% 42%, rgba(139,92,246,0.16), transparent 70%)",
+                          "radial-gradient(340px 340px at 50% 42%, rgba(59,130,246,0.10), transparent 70%)",
                       }}
                     />
                     <span className="relative font-display text-8xl font-bold text-ink/90 md:text-9xl">
