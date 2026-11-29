@@ -1,4 +1,4 @@
-import { useCallback, useState } from "react";
+import { lazy, Suspense, useCallback, useState } from "react";
 import { MotionConfig } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import Backdrop from "./components/layout/Backdrop.jsx";
@@ -8,14 +8,19 @@ import Navbar from "./components/navigation/Navbar.jsx";
 import CommandPalette from "./components/command/CommandPalette.jsx";
 import Hero from "./components/hero/Hero.jsx";
 import TrustStrip from "./components/hero/TrustStrip.jsx";
-import About from "./components/about/About.jsx";
-import Expertise from "./components/expertise/Expertise.jsx";
-import Projects from "./components/projects/Projects.jsx";
-import Github from "./components/github/Github.jsx";
-import Experience from "./components/experience/Experience.jsx";
-import Credentials from "./components/certifications/Credentials.jsx";
-import Contact from "./components/contact/Contact.jsx";
-import Footer from "./components/footer/Footer.jsx";
+
+/* Below-the-fold sections are code-split (Phase 4 performance): the hero
+   paints from the initial chunk, everything deeper streams in immediately
+   after without changing the UI. CommandPalette stays in the initial chunk
+   because it owns the global ⌘K listener and must be mounted from t=0. */
+const About = lazy(() => import("./components/about/About.jsx"));
+const Expertise = lazy(() => import("./components/expertise/Expertise.jsx"));
+const Projects = lazy(() => import("./components/projects/Projects.jsx"));
+const Github = lazy(() => import("./components/github/Github.jsx"));
+const Experience = lazy(() => import("./components/experience/Experience.jsx"));
+const Credentials = lazy(() => import("./components/certifications/Credentials.jsx"));
+const Contact = lazy(() => import("./components/contact/Contact.jsx"));
+const Footer = lazy(() => import("./components/footer/Footer.jsx"));
 
 export default function App() {
   const { t } = useTranslation();
@@ -35,16 +40,21 @@ export default function App() {
       <main id="main">
         <Hero />
         <TrustStrip />
-        <About />
-        <Expertise />
-        <Projects />
-        <Github />
-        <Experience />
-        <Credentials />
-        <Contact />
+        <Suspense fallback={null}>
+          <About />
+          <Expertise />
+          <Projects />
+          <Github />
+          <Experience />
+          <Credentials />
+          <Contact />
+          <Footer />
+        </Suspense>
       </main>
 
-      <Footer />
+      <Suspense fallback={null}>
+        <Footer />
+      </Suspense>
 
       {/* ⌘K command menu — global, keyboard-first */}
       <CommandPalette open={cmdOpen} onToggle={toggleCommands} onClose={() => setCmdOpen(false)} />

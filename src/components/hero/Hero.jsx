@@ -209,6 +209,8 @@ export default function Hero() {
                       alt={t("hero.photoAlt")}
                       width="640"
                       height="640"
+                      fetchpriority="high"
+                      decoding="async"
                       className="h-full w-full object-cover"
                     />
                   ) : (

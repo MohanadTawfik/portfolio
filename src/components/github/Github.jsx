@@ -27,20 +27,64 @@ const LANG_COLORS = {
  * GitHub (Phase 27): public activity only — live public stats from the GitHub
  * REST API when available, the contribution graph image, and the six public
  * repositories from the live site. Confidential client work stays excluded.
+ *
+ * Phase 4 hardening: successful stats are cached in sessionStorage for 30
+ * minutes so repeat visits / route returns do not burn API quota, and the
+ * request times out after 8s so a hanging API never leaves the card in its
+ * loading state. Failures fall back to the cached/live-data-only UI — no
+ * numbers are ever invented.
  */
+const STATS_CACHE_KEY = "gh-stats-v1";
+const STATS_TTL_MS = 30 * 60 * 1000;
+const FETCH_TIMEOUT_MS = 8000;
+
+function readStatsCache() {
+  try {
+    const raw = window.sessionStorage.getItem(STATS_CACHE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (
+      parsed &&
+      typeof parsed.repos === "number" &&
+      typeof parsed.followers === "number" &&
+      Date.now() - parsed.at < STATS_TTL_MS
+    ) {
+      return parsed;
+    }
+  } catch {
+    /* storage unavailable / corrupt entry — treated as no cache */
+  }
+  return null;
+}
+
+function writeStatsCache(stats) {
+  try {
+    window.sessionStorage.setItem(
+      STATS_CACHE_KEY,
+      JSON.stringify({ ...stats, at: Date.now() })
+    );
+  } catch {
+    /* storage unavailable — non-critical */
+  }
+}
+
 export default function Github() {
   const { t } = useTranslation();
   const parent = useStagger(0.1, 0.05);
   const item = useStaggerItem();
   const fade = useFadeUp();
 
-  const [stats, setStats] = useState(null);
+  const cached = useRef(readStatsCache());
+  const [stats, setStats] = useState(() =>
+    cached.current ? { repos: cached.current.repos, followers: cached.current.followers } : null
+  );
   const [failed, setFailed] = useState(false);
   const mounted = useRef(true);
 
   useEffect(() => {
     mounted.current = true;
     const ctrl = new AbortController();
+    const timeout = setTimeout(() => ctrl.abort(), FETCH_TIMEOUT_MS);
     /* Live public stats only; the account name comes from the centralized
        profile — no component hardcodes it. */
     fetch(`https://api.github.com/users/${profile.githubUser}`, {
@@ -49,7 +93,9 @@ export default function Github() {
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
       .then((d) => {
         if (mounted.current) {
-          setStats({ repos: d.public_repos, followers: d.followers });
+          const next = { repos: d.public_repos, followers: d.followers };
+          setStats(next);
+          writeStatsCache(next);
         }
       })
       .catch(() => {
@@ -57,6 +103,7 @@ export default function Github() {
       });
     return () => {
       mounted.current = false;
+      clearTimeout(timeout);
       ctrl.abort();
     };
   }, []);

@@ -22,12 +22,17 @@ const stored = (() => {
   }
 })();
 
+/* LANGS is an array — `in` would test indices, not codes, so the stored
+   preference must be matched against the code values explicitly. */
+const initialLng =
+  stored && LANGS.some((l) => l.code === stored) ? stored : "en";
+
 i18n.use(initReactI18next).init({
   resources: {
     en: { translation: en },
     ar: { translation: ar },
   },
-  lng: stored && stored in LANGS ? stored : "en",
+  lng: initialLng,
   fallbackLng: "en",
   interpolation: { escapeValue: false },
   returnObjects: true,

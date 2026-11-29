@@ -375,3 +375,72 @@ screenshots of hero, projects, credentials and experience verified
 non-blank. Reduced-motion behavior is unchanged: all new treatments are
 static styling or transitions already covered by the global
 prefers-reduced-motion block.
+---
+
+## Addendum 8 — Phase 4: production SEO, performance, sharing & final QA
+
+**Scope rule.** Production hardening only. No redesign, no palette change,
+no framework/architecture change, no new dependencies, no content changes.
+The `github-portfolio` clone (MohanadTawfik/Partofolio) was inspected and
+confirmed to be the old reference-only template — the local portfolio remains
+the single source of truth.
+
+**A. SEO.** index.html audit: canonical (production URL), title, meta
+description, author, robots, theme-color, geo, full OG set, Twitter card,
+JSON-LD (Person + WebSite), favicon, robots.txt and sitemap.xml all present
+and pointing at https://mohanadtawfik.vercel.app/. Repo-wide scan found zero
+`lovable.app` / `localhost` / dev URLs in production code (docs mention only
+the Phase 1 removal). Added: `og:image:alt`, `og:locale` (en_US) +
+`og:locale:alternate` (ar_AR), `twitter:image:alt`. JSON-LD verified
+consistent with the visible content (name, job title, email, phone, GitHub,
+LinkedIn, WhatsApp, Taiz University, knowsAbout) — nothing fabricated, no
+changes needed.
+
+**B. Social sharing.** og:image = 1200×630 PNG at the canonical URL,
+matching the declared width/height/type; twitter:card summary_large_image
+with title/description/image/alt. WhatsApp/LinkedIn/Facebook read the OG
+tags directly; X reads the twitter set. No duplicated or conflicting
+metadata.
+
+**C. Performance.** Bundle: 551 KB → 507 KB initial chunk (−44 KB) by
+code-splitting the eight below-fold sections behind `<Suspense
+fallback={null}>`; ~43 KB of section chunks stream in immediately after
+first paint. CommandPalette stays in the initial bundle because it owns the
+global ⌘K listener (lazy-mounting it would break the shortcut). Fonts: the
+Google Fonts request dropped 4 unused files — Inter (3 weights; fallback
+only, never rendered while DM Sans loads) and DM Sans 700 (every `font-bold`
+pairs with the display family). Hero portrait gained `fetchpriority="high"`
++ `decoding="async"` (LCP image, above the fold, not lazy). Images audited:
+og.png 1200×630 @ 101 KB, profile.webp 720×900 @ 38 KB, favicon.svg 627 B —
+all appropriate; contribution graph already lazy with explicit dimensions.
+
+**D. Fixes found by the audit.** favicon.svg used `#A970FF` (purple) for its
+glow — recolored to the accent blue `#3B82F6`; this was the only
+off-identity color in the repo. i18n: the persisted-language check used
+`stored in LANGS` — for an array `in` tests indices, not codes, so a saved
+"ar" preference was silently ignored on every reload; now matched against
+`LANGS.some(l => l.code === stored)` and verified across reloads (ar/rtl and
+en/ltr both persist).
+
+**E. GitHub resilience.** Live stats fetch now writes a 30-minute
+sessionStorage cache (`gh-stats-v1`) so repeat visits do not burn API quota,
+and aborts after 8 s so a hanging request cannot leave the loading state.
+Verified live: real API data rendered and cached; on failure the UI keeps
+the honest "—" + fallback notice — no numbers are ever invented.
+
+**F. Links & accessibility.** All 21 verified links (anchors, GitHub repos,
+demo, LinkedIn, mailto, WhatsApp, CV) preserved in EN and AR; every external
+link carries `target="_blank"` + `rel="noopener noreferrer"`; production
+URLs only. Live a11y checks: one logical H1, H1→H2→H3 order, skip link →
+#main, ⌘K palette opens/Escape closes, project dialog labelled via
+aria-labelledby, focus trapped across 8 Tab presses, Escape returns focus.
+`prefers-reduced-motion` block present in the built CSS and MotionConfig
+reducedMotion="user" unchanged.
+
+**G. Responsive & build.** Zero horizontal overflow at 320 / 375 / 390 /
+430 / 768 / 1024 / 1280 / 1440 px in both LTR and RTL. `npm run build` and
+`npm run build:single` clean; check_data.mjs all green; console error-free;
+dist ships index.html + favicon.svg + og.png + robots.txt + sitemap.xml +
+hashed assets with relative base for Vercel. Remaining known TODO (unchanged
+from earlier phases): drop the owner's `cv.pdf` into `public/` — the CV
+buttons point at `./cv.pdf` and stay inert until the file exists.
