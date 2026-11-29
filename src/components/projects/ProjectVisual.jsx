@@ -19,7 +19,7 @@ export default function ProjectVisual({ variant = "dashboard", fill = false }) {
       viewport={VIEWPORT}
       transition={{ duration: 0.8, ease: EASE }}
       whileHover={{ scale: 1.04 }}
-      className={`relative flex w-full flex-col overflow-hidden rounded-xl border border-line bg-base-2 ${fill ? "h-full" : ""}`}
+      className={`relative flex w-full flex-col overflow-hidden rounded-xl border border-line bg-base-2 ${fill ? "h-full " : ""}`}
     >
       {/* Browser chrome */}
       <div className="flex items-center gap-1.5 border-b border-line bg-white/[0.03] px-4 py-2.5">

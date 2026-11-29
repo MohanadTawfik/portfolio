@@ -33,17 +33,17 @@ export default function About() {
         viewport={VIEWPORT}
         className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-12"
       >
-        {/* Personal introduction */}
+        {/* Personal introduction — oversized editorial statement (§5) */}
         <motion.div variants={item} className="lg:col-span-7">
           <GlassCard className="flex h-full flex-col justify-between p-8 md:p-10">
             <div>
               <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-3">
                 {t("about.label")}
               </p>
-              <p className="mt-5 text-lg leading-relaxed text-ink-2 md:text-xl md:leading-relaxed">
+              <p className="mt-6 font-display text-2xl font-medium leading-snug tracking-display text-ink md:text-[1.75rem]">
                 {t("about.intro")}
               </p>
-              <p className="mt-5 text-base leading-relaxed text-ink-2">
+              <p className="mt-6 max-w-xl text-base leading-relaxed text-ink-2">
                 {t("about.intro2")}
               </p>
             </div>
@@ -135,33 +135,31 @@ export default function About() {
           </GlassCard>
         </motion.div>
 
-        {/* Languages */}
-        <motion.div variants={item} className="lg:col-span-3">
-          <GlassCard variant="flat" className="flex h-full flex-col justify-between p-6 md:p-7">
-            <span className="icon-bubble">
-              <Languages size={20} aria-hidden="true" />
-            </span>
-            <div className="mt-8">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-3">
-                {t("about.languagesLabel")}
-              </p>
-              <p className="mt-2 text-sm font-medium text-ink">{t("about.langArabic")}</p>
-              <p className="mt-1.5 text-sm font-medium text-ink">{t("about.langEnglish")}</p>
+        {/* Languages + location — one quiet card, fewer fragments (§5) */}
+        <motion.div variants={item} className="lg:col-span-7">
+          <GlassCard variant="flat" className="grid h-full gap-6 p-6 sm:grid-cols-2 md:p-7">
+            <div className="flex flex-col justify-between gap-8">
+              <span className="icon-bubble">
+                <Languages size={20} aria-hidden="true" />
+              </span>
+              <div>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-3">
+                  {t("about.languagesLabel")}
+                </p>
+                <p className="mt-2 text-sm font-medium text-ink">{t("about.langArabic")}</p>
+                <p className="mt-1.5 text-sm font-medium text-ink">{t("about.langEnglish")}</p>
+              </div>
             </div>
-          </GlassCard>
-        </motion.div>
-
-        {/* Location */}
-        <motion.div variants={item} className="md:col-span-2 lg:col-span-4">
-          <GlassCard variant="flat" className="flex h-full flex-col justify-between p-6 md:p-7">
-            <span className="icon-bubble">
-              <MapPin size={20} aria-hidden="true" />
-            </span>
-            <div className="mt-8">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-3">
-                {t("about.locationLabel")}
-              </p>
-              <p className="mt-2 text-sm font-medium text-ink">{profile.location}</p>
+            <div className="flex flex-col justify-between gap-8 sm:border-s sm:border-white/5 sm:ps-6">
+              <span className="icon-bubble">
+                <MapPin size={20} aria-hidden="true" />
+              </span>
+              <div>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-3">
+                  {t("about.locationLabel")}
+                </p>
+                <p className="mt-2 text-sm font-medium text-ink">{profile.location}</p>
+              </div>
             </div>
           </GlassCard>
         </motion.div>

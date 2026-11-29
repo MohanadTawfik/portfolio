@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useSpring } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import { ChevronRight } from "lucide-react";
@@ -10,9 +10,10 @@ import { useStagger, useStaggerItem, VIEWPORT } from "../../lib/motion.js";
 
 /**
  * Experience (Phase 19 + scroll upgrade): editorial timeline — role, company,
- * period, summary, concise bullets and tech chips. The rail now fills with
- * blue light as you scroll (scroll-linked transform only, native scroll
- * untouched). Measurable outcomes only, never invented.
+ * period, summary, concise bullets and tech chips. The rail fills with blue
+ * light as you scroll (scroll-linked transform only, native scroll untouched)
+ * and the item nearest the viewport center reads as active while the others
+ * gently mute (§13). Measurable outcomes only, never invented.
  */
 export default function Experience() {
   const { t } = useTranslation();
@@ -24,6 +25,25 @@ export default function Experience() {
     offset: ["start 78%", "end 55%"],
   });
   const fill = useSpring(scrollYProgress, { stiffness: 120, damping: 26 });
+
+  const [activeIdx, setActiveIdx] = useState(0);
+  const itemRefs = useRef([]);
+
+  /* Active item = the one crossing the viewport's center band */
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setActiveIdx(Number(entry.target.dataset.idx || 0));
+          }
+        }
+      },
+      { rootMargin: "-42% 0px -42% 0px" }
+    );
+    itemRefs.current.forEach((el) => el && observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <Section id="experience" labelledBy="experience-title" pad="py-20 md:py-28">
@@ -47,19 +67,24 @@ export default function Experience() {
           viewport={VIEWPORT}
           className="space-y-6"
         >
-          {experience.map((job) => {
+          {experience.map((job, idx) => {
             const copy = t(`experience.items.${job.id}`, { returnObjects: true });
             const bullets = Array.isArray(copy?.bullets) ? copy.bullets : [];
             return (
               <motion.li
                 key={job.id}
                 variants={item}
-                className="relative md:ps-12"
+                data-idx={idx}
+                ref={(el) => {
+                  itemRefs.current[idx] = el;
+                }}
+                data-muted={idx !== activeIdx}
+                className="exp-item relative md:ps-12"
               >
                 <span
                   aria-hidden="true"
-                  className={`absolute start-0 top-9 hidden h-3.5 w-3.5 rounded-full border-2 md:block ${
-                    job.current
+                  className={`absolute start-0 top-9 hidden h-3.5 w-3.5 rounded-full border-2 transition-shadow duration-500 md:block ${
+                    job.current || idx === activeIdx
                       ? "border-accent-light bg-accent shadow-[0_0_16px_rgba(59,130,246,0.35)]"
                       : "border-ink-4 bg-elevated"
                   }`}

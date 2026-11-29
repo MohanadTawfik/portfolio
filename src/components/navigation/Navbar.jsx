@@ -69,7 +69,7 @@ export default function Navbar() {
 
   return (
     <header className="fixed inset-x-0 top-4 z-50 flex justify-center px-4">
-      <div className={`nav-shell flex w-full max-w-site items-center justify-between gap-3 py-2 ps-4 pe-3 ${scrolled ? "is-scrolled" : ""}`}>
+      <div className={`nav-shell flex w-full max-w-site items-center justify-between gap-3 ps-4 pe-3 ${scrolled ? "is-scrolled compact" : ""}`}>
         <a href="#home" className="flex items-center gap-3" aria-label={`${profile.name} — ${t("nav.home")}`}>
           <span className="flex h-9 w-9 items-center justify-center rounded-full border border-line bg-gradient-to-b from-accent-soft to-transparent font-display text-xs font-bold text-accent-light">
             {profile.initials}

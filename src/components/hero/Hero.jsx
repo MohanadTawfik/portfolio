@@ -43,9 +43,18 @@ export default function Hero() {
     <section
       id="home"
       aria-labelledby="hero-title"
-      className="scroll-mt-28 pb-16 pt-32 md:pb-24 md:pt-40"
+      className="relative scroll-mt-28 pb-16 pt-32 md:pb-24 md:pt-40"
     >
-      <div className="mx-auto w-full max-w-site px-5 sm:px-8">
+      {/* Hero-scoped atmosphere: masked grid + one drifting light beam (§2).
+          Extremely slow, transform-only, never distracting. */}
+      <div aria-hidden="true" className="hero-grid" />
+      <div
+        aria-hidden="true"
+        className="hero-beam left-[8%] top-[-12%] hidden h-[380px] w-[560px] lg:block"
+        style={{ background: "rgba(37, 99, 235, 0.07)" }}
+      />
+
+      <div className="relative mx-auto w-full max-w-site px-5 sm:px-8">
         <div className="grid items-center gap-14 lg:grid-cols-[1.15fr_0.85fr] lg:gap-10">
           <motion.div variants={parent} initial="hidden" animate="show">
             <motion.p variants={item} className="badge">
@@ -87,28 +96,46 @@ export default function Hero() {
               </Button>
             </motion.div>
 
-            {/* Proof band — the owner's own published delivery metrics */}
+            {/* Proof band — varied hierarchy: the lead metric is glass-framed
+                and accent-lit, the rest stay quiet flat surfaces (§3) */}
             {stats.length ? (
               <motion.dl
                 variants={item}
                 className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-4"
               >
-                {stats.map((s) => (
-                  <div
-                    key={s.label}
-                    className="stat-card p-4 backdrop-blur-sm"
-                  >
-                    <dt className="sr-only">{s.label}</dt>
-                    <dd>
-                      <span className="font-display text-2xl font-semibold text-ink">
-                        {s.value}
-                      </span>
-                      <span className="mt-1 block text-xs leading-snug text-ink-3">
-                        {s.label}
-                      </span>
-                    </dd>
-                  </div>
-                ))}
+                {stats.map((s, i) => {
+                  const lead = i === 0;
+                  return (
+                    <div
+                      key={s.label}
+                      className={`metric-card p-4 md:p-5 ${
+                        lead
+                          ? "metric-hero"
+                          : "border border-line bg-white/[0.03]"
+                      }`}
+                    >
+                      <dt className="sr-only">{s.label}</dt>
+                      <dd>
+                        <span
+                          className={`font-display font-semibold ${
+                            lead
+                              ? "text-3xl text-accent-light md:text-4xl"
+                              : "text-2xl text-ink"
+                          }`}
+                        >
+                          {s.value}
+                        </span>
+                        <span
+                          className={`mt-1.5 block text-xs leading-snug ${
+                            lead ? "text-ink-2" : "text-ink-3"
+                          }`}
+                        >
+                          {s.label}
+                        </span>
+                      </dd>
+                    </div>
+                  );
+                })}
               </motion.dl>
             ) : null}
           </motion.div>

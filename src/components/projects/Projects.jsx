@@ -121,12 +121,12 @@ export default function Projects() {
         viewport={VIEWPORT}
         className="mt-8 grid gap-6 md:grid-cols-2"
       >
-        {/* Featured case-study card */}
+        {/* Featured case-study — the dominant surface of the section (§8) */}
         {visibleFeatured ? (
           <motion.div variants={item} className="group min-w-0 md:col-span-2">
             <GlassCard hover={false} className="group overflow-hidden">
               <div className="grid lg:grid-cols-2">
-                <div className="relative flex items-center border-b border-line p-6 md:p-8 lg:border-b-0 lg:border-e">
+                <div className="relative flex items-center border-b border-line p-6 md:p-8 lg:min-h-[420px] lg:border-b-0 lg:border-e">
                   <FeaturedVisual>
                     <ProjectVisual variant={visibleFeatured.visual} fill />
                   </FeaturedVisual>
@@ -139,13 +139,13 @@ export default function Projects() {
                       {t(`projects.status.${visibleFeatured.status}`)}
                     </span>
                     {visibleFeatured.badge ? (
-                      <span className="badge border-accent/30 text-xs text-accent-light">
+                      <span className="badge border-accent/40 bg-accent-soft px-3.5 py-1.5 text-xs font-semibold text-accent-light">
                         {visibleFeatured.badge}
                       </span>
                     ) : null}
                   </div>
 
-                  <h3 className="mt-6 font-display text-3xl font-semibold text-ink md:text-4xl">
+                  <h3 className="mt-6 font-display text-3xl font-semibold leading-[1.12] tracking-display text-ink md:text-[2.6rem]">
                     {t(`projects.items.${visibleFeatured.id}.title`)}
                   </h3>
                   <p className="mt-2 text-xs font-medium tracking-wide text-ink-3">
@@ -187,11 +187,13 @@ export default function Projects() {
           </motion.div>
         ) : null}
 
-        {/* Supporting Bento cards — flat surfaces; last card completes the row */}
+        {/* Supporting Bento — two medium cards lead, the rest compact (§9);
+            the last card completes the row */}
         <AnimatePresence mode="popLayout" initial={false}>
           {rest.map((project, idx) => {
             const completesRow =
               rest.length % 2 === 1 && idx === rest.length - 1 ? "md:col-span-2" : "";
+            const medium = idx < 2 && !completesRow;
             return (
               <motion.div
                 key={project.id}
@@ -205,10 +207,26 @@ export default function Projects() {
               >
                 <GlassCard
                   variant="flat"
-                  className={`group flex h-full flex-col p-6 md:p-7 ${completesRow ? "lg:flex-row lg:gap-10" : ""}`}
+                  className={`group flex h-full flex-col ${
+                    medium ? "p-6 md:p-7" : "p-5 md:p-6"
+                  } ${completesRow ? "lg:flex-row lg:gap-10" : ""}`}
                 >
-                  <div className={`flex min-w-0 items-center ${completesRow ? "lg:w-[44%] lg:flex-none" : ""}`}>
+                  <div className={`relative flex min-w-0 items-center overflow-hidden ${completesRow ? "lg:w-[44%] lg:flex-none" : ""}`}>
                     <ProjectVisual variant={project.visual} fill={Boolean(completesRow)} />
+                    {/* Quick preview — existing data only, hover-revealed (§12) */}
+                    <div className="quick-preview">
+                      {project.badge ? (
+                        <span className="qp-chip">{project.badge}</span>
+                      ) : null}
+                      <span className="qp-chip" data-kind="tech">
+                        {t(`projects.status.${project.status}`)}
+                      </span>
+                      {project.tech.slice(0, 3).map((tech) => (
+                        <span key={tech} className="qp-chip" data-kind="tech">
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
                   </div>
                   <div className={`flex min-w-0 flex-1 flex-col ${completesRow ? "lg:justify-center" : ""}`}>
                     <div className={`flex flex-wrap items-center gap-2.5 ${completesRow ? "lg:pt-0 pt-6" : "pt-6"}`}>
@@ -224,13 +242,17 @@ export default function Projects() {
                         {t(`projects.items.${project.id}.period`)}
                       </span>
                     </div>
-                    <h3 className="mt-4 font-display text-2xl font-semibold text-ink">
+                    <h3
+                      className={`mt-4 font-display font-semibold text-ink ${
+                        medium ? "text-2xl" : "text-xl"
+                      }`}
+                    >
                       {t(`projects.items.${project.id}.title`)}
                     </h3>
-                    <p className="mt-3 text-sm leading-relaxed text-ink-2">
+                    <p className={`mt-3 leading-relaxed text-ink-2 ${medium ? "text-sm" : "text-[13px]"}`}>
                       {t(`projects.items.${project.id}.summary`)}
                     </p>
-                    <ul className="mt-5 flex flex-wrap gap-2">
+                    <ul className={`flex flex-wrap gap-2 ${medium ? "mt-5" : "mt-4"}`}>
                       {project.tech.map((tech) => (
                         <li key={tech} className="chip">
                           {tech}

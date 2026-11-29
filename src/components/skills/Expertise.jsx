@@ -1,11 +1,11 @@
 import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
-import { MonitorSmartphone, Server, Database, Sparkles, Wrench } from "lucide-react";
+import { MonitorSmartphone, Server, Database, Sparkles, Wrench, ChevronRight } from "lucide-react";
 import GlassCard from "../ui/GlassCard.jsx";
 import SectionHeader from "../ui/SectionHeader.jsx";
 import { Section } from "../layout/Section.jsx";
 import { skills } from "../../data/skills.js";
-import { useStagger, useStaggerItem, VIEWPORT } from "../../lib/motion.js";
+import { useStagger, useStaggerItem, useTilt, VIEWPORT } from "../../lib/motion.js";
 
 const ICONS = {
   MonitorSmartphone,
@@ -15,9 +15,18 @@ const ICONS = {
   Wrench,
 };
 
+/* Capability relationships (§7) — editorial chains over existing categories,
+   decorative only (aria-hidden). Node names reuse the site's own vocabulary. */
+const FLOWS = [
+  ["Frontend", "API", "Backend", "Database"],
+  ["AI", "NLP", "Model", "Analytics"],
+];
+
 /**
- * Expertise (Phase 18): structured visual categories in an asymmetric Bento,
- * chips instead of fake proficiency bars. Span values come from the data file.
+ * Expertise (Phase 18 + capability upgrade): structured visual categories in
+ * an asymmetric Bento — oversized category numbers, subtle pointer tilt,
+ * ambient cursor light and an editorial relationship strip. Chips instead of
+ * fake proficiency bars. Span values come from the data file.
  */
 export default function Expertise() {
   const { t } = useTranslation();
@@ -49,23 +58,7 @@ export default function Expertise() {
               variants={item}
               className={category.span || "md:col-span-2"}
             >
-              <GlassCard variant="flat" className="group h-full p-7 md:p-8">
-                <div className="flex items-start justify-between gap-4">
-                  <div className="flex items-center gap-4">
-                    <span className="icon-bubble transition-transform duration-500 group-hover:scale-[1.06]">
-                      <Icon size={20} aria-hidden="true" />
-                    </span>
-                    <h3 className="font-display text-xl font-semibold text-ink">
-                      {copy?.title}
-                    </h3>
-                  </div>
-                  <span aria-hidden="true" className="cat-index mt-1">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                </div>
-                <p className="mt-4 min-h-10 text-sm leading-relaxed text-ink-3">
-                  {copy?.desc}
-                </p>
+              <SkillCard icon={Icon} title={copy?.title} desc={copy?.desc} index={i}>
                 <ul className="mt-6 flex flex-wrap gap-2">
                   {category.items.map((tech) => (
                     <li key={tech} className="chip">
@@ -73,11 +66,64 @@ export default function Expertise() {
                     </li>
                   ))}
                 </ul>
-              </GlassCard>
+              </SkillCard>
             </motion.div>
           );
         })}
       </motion.div>
+
+      {/* How the capabilities connect — subtle editorial chains (§7) */}
+      <div aria-hidden="true" className="mt-10 space-y-3">
+        {FLOWS.map((chain) => (
+          <div key={chain[0]} className="flex flex-wrap items-center gap-x-2 gap-y-2">
+            {chain.map((node, ni) => (
+              <span key={node} className="inline-flex items-center gap-2">
+                {ni > 0 ? (
+                  <ChevronRight size={14} className="flow-arrow rtl-flip" />
+                ) : null}
+                <span className="flow-node" data-primary={ni === 0}>
+                  {node}
+                </span>
+              </span>
+            ))}
+          </div>
+        ))}
+      </div>
     </Section>
+  );
+}
+
+/**
+ * One capability card. Tilt lives here (not in the map callback) so each card
+ * owns its pointer spring — ±1.5° only, static on touch / reduced motion.
+ */
+function SkillCard({ icon: Icon, title, desc, index, children }) {
+  const tilt = useTilt(1.5);
+
+  return (
+    <motion.div
+      {...tilt}
+      className={`perspective h-full ${tilt.enabled ? "depth-layer" : ""}`}
+    >
+      <GlassCard variant="flat" className="group h-full p-7 md:p-8">
+        <div className="flex items-start justify-between gap-4">
+          <div className="flex items-center gap-4">
+            <span className="icon-bubble transition-transform duration-500 group-hover:scale-[1.06]">
+              <Icon size={20} aria-hidden="true" />
+            </span>
+            <h3 className="font-display text-xl font-semibold text-ink">
+              {title}
+            </h3>
+          </div>
+          <span aria-hidden="true" className="cat-index mt-1">
+            {String(index + 1).padStart(2, "0")}
+          </span>
+        </div>
+        <p className="mt-4 min-h-10 text-sm leading-relaxed text-ink-3">
+          {desc}
+        </p>
+        {children}
+      </GlassCard>
+    </motion.div>
   );
 }

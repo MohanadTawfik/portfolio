@@ -203,3 +203,48 @@ overflow (0px measured at 320/375/414/768/1024/1280/1440).
 **Reduced motion**: verified — halo `display:none`, scroll progress removed,
 tilt transforms none, variants collapse to static; CSS block also kills
 `.hero-halo`/`.aurora`/`.pulse-dot` animations.
+
+---
+
+## Addendum 2 — second advanced pass
+
+**Hero**: hero-scoped atmosphere (masked grid + one drifting light beam, 26s
+alternate), proof band rebuilt with varied hierarchy — lead metric glass-framed
+with accent-light numerals and blue interior light, remaining three quiet flat
+surfaces; hover lighting via ::after radial on all four.
+
+**Navigation 2.0**: padding joins the transition; `is-scrolled` now also
+compacts the shell (`.nav-shell.compact`).
+
+**About**: oversized editorial statement (display face, ~28px, tracking-display)
+leads the intro card; languages + location merged into one quiet two-cell card
+(7 blocks -> 6).
+
+**Skills**: per-card ±1.5° pointer tilt (`useTilt`, hooks extracted into a
+SkillCard component), hover accent on the oversized category numerals, and an
+editorial relationship strip — Frontend > API > Backend > Database and
+AI > NLP > Model > Analytics — decorative, aria-hidden, RTL-mirrored arrows.
+
+**Projects**: featured title enlarged to display scale (2.6rem) with accent
+metric chip; supporting grid now intentionally two medium cards followed by
+compact ones; quick-preview hover layer inside each visual reveals existing
+data only (metric badge, status, first three technologies) — clipped by the
+wrapper, never required to understand content; tech chips join the card hover
+state.
+
+**Experience**: IntersectionObserver marks the item nearest the viewport
+center active; others mute to 55% opacity; the timeline dot follows the active
+item's glow.
+
+**Contact**: rebuilt as the page's closing statement — display headline (to
+6xl), two breathing blue halo fields, dominant WhatsApp conversion card, then
+Email / LinkedIn / GitHub in a responsive grid, local time as a quiet pill.
+All strings reused from i18n; no new copy.
+
+**Build reliability**: this workspace sits inside a parent git repo whose
+.gitignore matched `skills/`, which made Tailwind v4's git-aware source
+discovery silently skip `src/components/skills/` (and, with a corrupted
+node_modules, drop group-hover variants). Fixed by making the project its own
+git repo, `npm ci`, and an explicit `@source "../";` in global.css as a
+deterministic fallback. After the fix every utility verifies present in the
+built CSS.
