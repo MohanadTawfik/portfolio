@@ -4,6 +4,7 @@ import { ArrowDown, Download } from "lucide-react";
 import Button from "../ui/Button.jsx";
 import HeroSystem from "./HeroSystem.jsx";
 import { profile } from "../../data/profile.js";
+import { coreStack } from "../../data/skills.js";
 import {
   useStagger,
   useStaggerItem,
@@ -95,6 +96,24 @@ export default function Hero() {
               <Button variant="ghost" href="#contact">
                 {t("hero.workTogether")}
               </Button>
+            </motion.div>
+
+            {/* Core stack — quiet, scannable technology proof drawn straight
+                from the Skills data (verbatim members, nothing invented). */}
+            <motion.div variants={item} className="mt-9">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-4">
+                {t("hero.coreStackLabel")}
+              </p>
+              <ul className="mt-3 flex flex-wrap gap-2" aria-label={t("hero.coreStackLabel")}>
+                {coreStack.map((tech) => (
+                  <li
+                    key={tech}
+                    className="rounded-full border border-white/[0.07] bg-white/[0.02] px-3 py-1.5 font-mono text-[12px] leading-none text-ink-2 transition-colors duration-300 hover:border-accent/40 hover:text-ink"
+                  >
+                    {tech}
+                  </li>
+                ))}
+              </ul>
             </motion.div>
 
             {/* Proof band — varied hierarchy: the lead metric is glass-framed

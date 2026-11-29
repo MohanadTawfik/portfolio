@@ -58,8 +58,8 @@ export default function Footer() {
             <div className="mt-4 flex items-center gap-2.5">
               <IconButton icon={Github} href={profile.github} label="GitHub" />
               <IconButton icon={Linkedin} href={profile.linkedin} label="LinkedIn" />
-              <IconButton icon={Mail} href={`mailto:${profile.email}`} label="Email" />
-              <IconButton icon={MessageCircle} href={`https://wa.me/${profile.whatsapp}`} label="WhatsApp" />
+              <IconButton icon={Mail} href={`mailto:${profile.email}`} label={t("contact.methods.email.title")} />
+              <IconButton icon={MessageCircle} href={`https://wa.me/${profile.whatsapp}`} label={t("contact.whatsappCta")} />
             </div>
             <div className="mt-5 flex">
               <LanguageSwitch />

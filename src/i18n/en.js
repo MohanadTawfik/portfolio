@@ -42,12 +42,13 @@ const en = {
     name: "Mohanad Tawfik Sultan Abdulaziz",
     valueProp:
       "I engineer production web platforms, REST APIs, and AI automation pipelines that eliminate manual business operations.",
-    viewWork: "View Work",
+    viewWork: "View Projects",
     downloadCV: "Download CV",
     workTogether: "Hire Me",
     photoAlt: "Portrait of Mohanad Tawfik Sultan Abdulaziz, Full-Stack Developer",
     float1: "AI Agents",
     float2: "ERP Systems",
+    coreStackLabel: "Core stack",
     stats: {
       systems: { value: "6+", label: "Production systems delivered" },
       clients: { value: "15+", label: "Clients served since 2022" },
@@ -121,6 +122,16 @@ const en = {
         desc: "Tooling, methods and the discipline that keeps delivery predictable.",
       },
     },
+    flows: {
+      frontend: "Frontend",
+      api: "API",
+      backend: "Backend",
+      database: "Database",
+      ai: "AI",
+      nlp: "NLP",
+      model: "Model",
+      analytics: "Analytics",
+    },
   },
 
   experience: {
@@ -188,6 +199,7 @@ const en = {
     },
     confidential: "Confidential source",
     caseStudy: "Case study",
+    showing: "Showing {{count}} projects",
     modal: {
       overview: "Overview",
       highlights: "Highlights",
@@ -331,6 +343,7 @@ const en = {
     title: "Education & certifications.",
     education: "Education",
     certifications: "Certifications",
+    award: "Achievement",
     verify: "Verify credential",
     items: {
       edu1: {

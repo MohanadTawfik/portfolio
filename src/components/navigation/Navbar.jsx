@@ -42,7 +42,9 @@ export default function Navbar({ onOpenCommands }) {
     return () => observer.disconnect();
   }, []);
 
-  /* Mobile menu: scroll lock, Escape, focus return */
+  /* Mobile menu: scroll lock, Escape, focus trap, focus return. The shared
+     dialog hook also cycles Tab inside the overlay so keyboard users never
+     land on the page hidden behind it. */
   useEffect(() => {
     if (!open) return undefined;
     document.body.style.overflow = "hidden";
@@ -56,6 +58,43 @@ export default function Navbar({ onOpenCommands }) {
       window.removeEventListener("keydown", onKey);
       menuBtnRef.current?.focus();
     };
+  }, [open]);
+
+  /* Browser back / forward between section anchors must not leave the
+     overlay open over the newly-scrolled section. */
+  useEffect(() => {
+    if (!open) return undefined;
+    const onHashChange = () => setOpen(false);
+    window.addEventListener("hashchange", onHashChange);
+    return () => window.removeEventListener("hashchange", onHashChange);
+  }, [open]);
+
+  /* Focus trap — Tab cycles within the overlay (same contract as the
+     project dialog and command palette). */
+  useEffect(() => {
+    if (!open) return undefined;
+    const el = overlayRef.current;
+    if (!el) return undefined;
+    const focusables = () =>
+      Array.from(el.querySelectorAll('a[href], button:not([disabled])')).filter(
+        (n) => n.offsetWidth > 0 || n.offsetHeight > 0
+      );
+    const onKey = (e) => {
+      if (e.key !== "Tab") return;
+      const list = focusables();
+      if (!list.length) return;
+      const first = list[0];
+      const last = list[list.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+    el.addEventListener("keydown", onKey);
+    return () => el.removeEventListener("keydown", onKey);
   }, [open]);
 
   return (
@@ -154,11 +193,20 @@ export default function Navbar({ onOpenCommands }) {
                     <a
                       href={`#${item.id}`}
                       onClick={() => setOpen(false)}
-                      className={`block rounded-xl px-4 py-4 font-display text-3xl font-semibold tracking-display transition-colors ${
-                        active === item.id ? "bg-accent/10 text-ink" : "text-ink-2 hover:text-ink"
+                      aria-current={active === item.id ? "true" : undefined}
+                      className={`flex items-center justify-between gap-3 rounded-xl px-4 py-4 font-display text-3xl font-semibold tracking-display transition-colors ${
+                        active === item.id
+                          ? "bg-accent/10 text-ink"
+                          : "text-ink-2 hover:text-ink"
                       }`}
                     >
                       {t(item.key)}
+                      {active === item.id ? (
+                        <span
+                          aria-hidden="true"
+                          className="h-2 w-2 flex-none rounded-full bg-accent-light"
+                        />
+                      ) : null}
                     </a>
                   </motion.li>
                 ))}

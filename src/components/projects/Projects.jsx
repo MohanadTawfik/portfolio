@@ -42,6 +42,9 @@ export default function Projects() {
   const rest = projects
     .filter((p) => !p.featured)
     .filter((p) => filter === "all" || p.category === filter);
+  /* For the screen-reader live region — includes the featured card when it
+     matches the active filter. */
+  const visibleCount = rest.length + (visibleFeatured ? 1 : 0);
 
   /* One action row per card: case study first, then real links, or the
      confidentiality note when there are no links. */
@@ -93,7 +96,8 @@ export default function Projects() {
         subtitle={t("projects.subtitle")}
       />
 
-      {/* Category filters — segmented control with a sliding indicator */}
+      {/* Category filters — segmented control with a sliding indicator. The
+          live region below announces the result count to screen readers. */}
       <div className="seg mt-10 w-fit max-w-full flex-wrap" role="group" aria-label={t("projects.label")}>
         {filters.map(({ key, count }) => (
           <button
@@ -118,6 +122,9 @@ export default function Projects() {
           </button>
         ))}
       </div>
+      <p aria-live="polite" className="sr-only">
+        {t("projects.showing", { count: visibleCount })}
+      </p>
 
       <motion.div
         variants={parent}
@@ -156,7 +163,7 @@ export default function Projects() {
                   <h3 className="mt-6 font-display text-3xl font-semibold leading-[1.12] tracking-display text-ink md:text-[2.6rem]">
                     {t(`projects.items.${visibleFeatured.id}.title`)}
                   </h3>
-                  <p className="mt-2 text-xs font-medium tracking-wide text-ink-3">
+                  <p className="mt-2 font-mono text-xs font-medium tracking-wide text-ink-3">
                     {t(`projects.items.${visibleFeatured.id}.period`)}
                   </p>
                   <p className="mt-4 text-base leading-relaxed text-ink-2">
@@ -223,7 +230,7 @@ export default function Projects() {
                     <ProjectVisual variant={project.visual} fill={Boolean(completesRow)} />
                   </div>
                   <div className={`flex min-w-0 flex-1 flex-col ${completesRow ? "lg:justify-center" : ""}`}>
-                    <div className={`flex flex-wrap items-center gap-2.5 ${completesRow ? "lg:pt-0 pt-6" : "pt-6"}`}>
+                    <div className="flex flex-wrap items-center gap-2.5 pt-6">
                       <span className="badge text-xs text-ink-3">
                         {t(`projects.filters.${project.category}`)}
                       </span>
@@ -235,9 +242,6 @@ export default function Projects() {
                           {project.badge}
                         </span>
                       ) : null}
-                      <span className="badge text-xs text-ink-3">
-                        {t(`projects.items.${project.id}.period`)}
-                      </span>
                     </div>
                     <h3
                       className={`mt-4 font-display font-semibold text-ink ${
@@ -246,6 +250,9 @@ export default function Projects() {
                     >
                       {t(`projects.items.${project.id}.title`)}
                     </h3>
+                    <p className={`mt-1.5 font-mono text-[11px] font-medium tracking-wide text-ink-3 ${completesRow ? "lg:mt-1" : ""}`}>
+                      {t(`projects.items.${project.id}.period`)}
+                    </p>
                     <p className={`mt-3 leading-relaxed text-ink-2 ${medium ? "text-sm" : "text-[13px]"}`}>
                       {t(`projects.items.${project.id}.summary`)}
                     </p>

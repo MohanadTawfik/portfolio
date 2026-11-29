@@ -42,12 +42,13 @@ const ar = {
     name: "مهند توفيق سلطان عبدالعزيز",
     valueProp:
       "أطوّر منصات ويب إنتاجية، وواجهات برمجية REST API، وخطوط أتمتة بالذكاء الاصطناعي تُغني الشركات عن العمل اليدوي.",
-    viewWork: "شاهد أعمالي",
+    viewWork: "شاهد المشاريع",
     downloadCV: "تحميل السيرة الذاتية",
     workTogether: "وظّفني الآن",
     photoAlt: "صورة شخصية لمهند توفيق سلطان عبدالعزيز، مطوّر برمجيات متكامل",
     float1: "وكلاء الذكاء الاصطناعي",
     float2: "أنظمة ERP",
+    coreStackLabel: "التقنيات الأساسية",
     stats: {
       systems: { value: "+6", label: "أنظمة إنتاجية تم تسليمها" },
       clients: { value: "+15", label: "عميل تمت خدمتهم منذ 2022" },
@@ -120,6 +121,16 @@ const ar = {
         desc: "أدوات ومنهجيات تضمن تسليماً متوقعاً ومنتظماً.",
       },
     },
+    flows: {
+      frontend: "الواجهات",
+      api: "API",
+      backend: "الأنظمة الخلفية",
+      database: "قواعد البيانات",
+      ai: "الذكاء الاصطناعي",
+      nlp: "NLP",
+      model: "النموذج",
+      analytics: "التحليلات",
+    },
   },
 
   experience: {
@@ -187,6 +198,7 @@ const ar = {
     },
     confidential: "كود خاص بالمشروع",
     caseStudy: "دراسة الحالة",
+    showing: "عرض {{count}} من المشاريع",
     modal: {
       overview: "نبذة عامة",
       highlights: "أبرز النقاط",
@@ -328,6 +340,7 @@ const ar = {
     title: "التعليم والشهادات.",
     education: "التعليم",
     certifications: "الشهادات",
+    award: "إنجاز",
     verify: "التحقق من الشهادة",
     items: {
       edu1: {

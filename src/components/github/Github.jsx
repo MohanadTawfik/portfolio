@@ -141,7 +141,8 @@ export default function Github() {
           </GlassCard>
         </motion.div>
 
-        {/* Public repositories */}
+        {/* Public repositories — real data only; live stats come from the
+            public API above, never invented */}
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {githubRepos.map((repo) => {
             const copy = t(`github.items.${repo.id}`, { returnObjects: true });
@@ -152,17 +153,16 @@ export default function Github() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="group block h-full"
-                  aria-label={repo.name}
                 >
                   <GlassCard variant="flat" className="flex h-full flex-col p-6">
                     <div className="flex items-center justify-between gap-3">
-                      <h4 className="min-w-0 truncate font-display text-lg font-semibold text-ink">
+                      <h4 className="min-w-0 truncate font-mono text-base font-semibold text-ink transition-colors duration-300 group-hover:text-accent-light">
                         {repo.name}
                       </h4>
                       <ArrowUpRight
                         aria-hidden="true"
                         size={17}
-                        className="flex-none text-ink-3 transition-colors duration-300 group-hover:text-accent-light rtl-flip"
+                        className="flex-none text-ink-3 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent-light rtl-flip group-hover:rtl:-translate-x-0.5"
                       />
                     </div>
                     <p className="mt-3 text-sm leading-relaxed text-ink-2">
@@ -180,11 +180,12 @@ export default function Github() {
                         />
                         {repo.language}
                       </span>
-                      <span>
+                      <span className="font-mono">
                         {t("github.updated")}: {copy?.updated}
                       </span>
                       {repo.live ? (
-                        <span className="rounded-full border border-success/40 px-2 py-0.5 font-medium text-success">
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-success/40 px-2 py-0.5 font-medium text-success">
+                          <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-success" />
                           {t("github.live")}
                         </span>
                       ) : null}

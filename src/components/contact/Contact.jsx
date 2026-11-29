@@ -139,7 +139,7 @@ export default function Contact() {
                     <span className="block text-sm font-semibold text-ink">
                       {t(`contact.methods.${id}.title`)}
                     </span>
-                    <span className="mt-0.5 block break-words text-xs leading-snug text-ink-3">{value}</span>
+                    <span className="mt-0.5 block break-words font-mono text-xs leading-snug text-ink-3">{value}</span>
                   </span>
                 </GlassCard>
               </a>
@@ -153,7 +153,7 @@ export default function Contact() {
             className="badge mt-8 mx-auto w-fit text-xs text-ink-3"
           >
             <Clock size={13} aria-hidden="true" />
-            {t("contact.localTime")}: <span className="font-medium text-ink-2">{localTime}</span>
+            {t("contact.localTime")}: <span className="font-mono font-medium text-ink-2">{localTime}</span>
           </motion.p>
         ) : null}
       </motion.div>

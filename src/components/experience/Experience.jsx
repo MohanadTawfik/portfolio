@@ -91,7 +91,7 @@ export default function Experience() {
                 />
                 <GlassCard variant="flat" className="p-7 md:p-9">
                   <div className="flex flex-wrap items-center gap-3">
-                    <span className="badge font-display text-[13px] font-medium tracking-wide text-ink-2">
+                    <span className="badge border-white/10 font-mono text-[12px] font-medium tracking-wide text-ink-2">
                       {copy?.period}
                     </span>
                     {job.current ? (
@@ -115,7 +115,7 @@ export default function Experience() {
                   </p>
 
                   {bullets.length ? (
-                    <ul className="mt-5 space-y-3">
+                    <ul className="mt-6 space-y-3.5 border-t border-white/5 pt-5">
                       {bullets.map((line) => (
                         <li key={line} className="flex gap-3 text-sm leading-relaxed text-ink-2">
                           <ChevronRight

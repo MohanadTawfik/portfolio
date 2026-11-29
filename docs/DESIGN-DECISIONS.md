@@ -325,3 +325,53 @@ hardcoded identity values in components. All checks green; `npm run build`
 clean; rendered-output diff vs baseline: only the live clock (EN and AR);
 links identical (21 unique per language); filters, case-study dialog,
 command palette, RTL and 320–1440px overflow all verified live.
+---
+
+## Addendum 7 — Phase 3: section UI/UX enhancement
+
+**Scope rule.** Section-level UX refinement only, in the brief's order
+(Navbar → Hero → TrustStrip → About → Expertise → Projects → GitHub →
+Experience → Credentials → Contact → Footer). No palette change, no new
+dependencies, no architecture refactor, no new factual content — every
+metric, project, credential and link is exactly what Phases 1–2 verified.
+The one data addition is `coreStack` in skills.js, whose members are
+verbatim entries of the existing skill categories, so the Hero never
+advertises a technology the Skills section does not list.
+
+**Per-section changes.** *Navbar:* mobile menu gained a focus trap (Tab
+cycles inside the overlay, matching the dialog/palette contract), closes
+on hashchange (browser back/forward), and mobile links show the active
+section. *Hero:* a quiet "Core stack" chip band (8 technologies, mono
+type) answers "what technologies" in the first viewport; CTA order kept
+(projects → CV → hire). *TrustStrip:* check glyphs replace bare dots for
+scannability. *About:* education/award cards now use the mono period
+treatment and a consistent scan order (title → org → detail → date).
+*Expertise:* per-category item counts; the capability-flow strip is now
+localized (it previously hardcoded English words under Arabic).
+*Projects:* project period moved out of the badge row to sit under the
+title in mono (it was a 4th metadata badge); an `aria-live` region
+announces "Showing N projects" on filter change in both languages.
+*GitHub:* repo names use the mono technical face, hover reveals the
+accent, "Live" gets a status dot; removed the redundant aria-label that
+duplicated the card text for screen readers. *Experience:* period badge
+in mono, bullets separated by a hairline rule. *Credentials:* the
+national hackathon award is now labelled "Achievement" (Trophy icon,
+accent border) instead of sitting under "Certifications" — the data
+`kind` field finally drives presentation, so a training never reads as a
+degree; dates render in mono and org/date no longer share one run-on
+line. *Contact:* channel values in mono (email/handles read as technical
+identifiers); localized icon-button labels. *Footer:* localized
+email/WhatsApp labels.
+
+**Verification.** `node scripts/check_data.mjs` green (EN/AR parity 213+
+keys, enum/link/nav/identity invariants). `npm run build` clean. Live QA
+on the preview build: console error-free; all 21 verified links preserved
+in EN and AR (the Arabic capture shows the same WhatsApp CTA with its
+Arabic prefill URL, as designed); filters announce results via the live
+region in both languages; mobile menu focus trap verified with 12
+consecutive Tab presses; expertise flows render Arabic in RTL; zero
+horizontal overflow at 320/375/768/1024/1440px in both directions;
+screenshots of hero, projects, credentials and experience verified
+non-blank. Reduced-motion behavior is unchanged: all new treatments are
+static styling or transitions already covered by the global
+prefers-reduced-motion block.

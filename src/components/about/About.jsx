@@ -99,9 +99,10 @@ export default function About() {
           </GlassCard>
         </motion.div>
 
-        {/* Education */}
+        {/* Education — degree card with a clear scan order:
+            degree → institution → specialization → period */}
         <motion.div variants={item} className="lg:col-span-5">
-          <GlassCard variant="flat" className="h-full p-8 md:p-10">
+          <GlassCard variant="flat" className="flex h-full flex-col p-8 md:p-10">
             <div className="flex items-center gap-4">
               <span className="icon-bubble">
                 <GraduationCap size={20} aria-hidden="true" />
@@ -116,16 +117,18 @@ export default function About() {
             <p className="mt-2 text-sm leading-relaxed text-ink-2">
               {education?.org}
             </p>
-            <p className="mt-1.5 text-sm text-ink-3">{education?.detail}</p>
-            <p className="mt-3 text-xs font-medium tracking-wide text-accent-light">
+            {education?.detail ? (
+              <p className="mt-1.5 text-sm text-ink-3">{education.detail}</p>
+            ) : null}
+            <p className="mt-auto pt-4 font-mono text-xs font-medium tracking-wide text-accent-light">
               {education?.date}
             </p>
           </GlassCard>
         </motion.div>
 
-        {/* National recognition */}
+        {/* National recognition — same scan order: title → context → date */}
         <motion.div variants={item} className="lg:col-span-5">
-          <GlassCard variant="flat" className="h-full p-8 md:p-10">
+          <GlassCard variant="flat" className="flex h-full flex-col p-8 md:p-10">
             <div className="flex items-center gap-4">
               <span className="icon-bubble">
                 <Trophy size={20} aria-hidden="true" />

@@ -16,10 +16,11 @@ const ICONS = {
 };
 
 /* Capability relationships (§7) — editorial chains over existing categories,
-   decorative only (aria-hidden). Node names reuse the site's own vocabulary. */
+   decorative only (aria-hidden). Node names reuse the site's own vocabulary
+   and are localized so Arabic readers see Arabic terms. */
 const FLOWS = [
-  ["Frontend", "API", "Backend", "Database"],
-  ["AI", "NLP", "Model", "Analytics"],
+  ["expertise.flows.frontend", "expertise.flows.api", "expertise.flows.backend", "expertise.flows.database"],
+  ["expertise.flows.ai", "expertise.flows.nlp", "expertise.flows.model", "expertise.flows.analytics"],
 ];
 
 /**
@@ -58,7 +59,13 @@ export default function Expertise() {
               variants={item}
               className={category.span || "md:col-span-2"}
             >
-              <SkillCard icon={Icon} title={copy?.title} desc={copy?.desc} index={i}>
+              <SkillCard
+                icon={Icon}
+                title={copy?.title}
+                desc={copy?.desc}
+                count={category.items.length}
+                index={i}
+              >
                 <ul className="mt-6 flex flex-wrap gap-2">
                   {category.items.map((tech) => (
                     <li key={tech} className="chip">
@@ -82,7 +89,7 @@ export default function Expertise() {
                   <ChevronRight size={14} className="flow-arrow rtl-flip" />
                 ) : null}
                 <span className="flow-node" data-primary={ni === 0} style={{ "--fi": ni }}>
-                  {node}
+                  {t(node)}
                 </span>
               </span>
             ))}
@@ -97,7 +104,7 @@ export default function Expertise() {
  * One capability card. Tilt lives here (not in the map callback) so each card
  * owns its pointer spring — ±1.5° only, static on touch / reduced motion.
  */
-function SkillCard({ icon: Icon, title, desc, index, children }) {
+function SkillCard({ icon: Icon, title, desc, count, index, children }) {
   const tilt = useTilt(1.5);
 
   return (
@@ -111,9 +118,14 @@ function SkillCard({ icon: Icon, title, desc, index, children }) {
             <span className="icon-bubble transition-transform duration-500 group-hover:scale-[1.06]">
               <Icon size={20} aria-hidden="true" />
             </span>
-            <h3 className="font-display text-xl font-semibold text-ink">
-              {title}
-            </h3>
+            <div>
+              <h3 className="font-display text-xl font-semibold text-ink">
+                {title}
+              </h3>
+              <p className="mt-0.5 font-mono text-[11px] tracking-wide text-ink-4">
+                {String(count).padStart(2, "0")} items
+              </p>
+            </div>
           </div>
           <span aria-hidden="true" className="cat-index mt-1">
             {String(index + 1).padStart(2, "0")}

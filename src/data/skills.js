@@ -88,3 +88,20 @@ export const skills = [
     ],
   },
 ];
+
+/**
+ * Hero technology indicators — the small, scannable proof band under the
+ * value proposition. Every name is a verbatim member of the categories
+ * above; the hero must never advertise a technology the Skills section
+ * does not list.
+ */
+export const coreStack = [
+  "React",
+  "Node.js",
+  "Python",
+  "FastAPI",
+  "Laravel",
+  "Flutter",
+  "MySQL",
+  "Docker",
+];

@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
-import { GraduationCap, Award, ShieldCheck } from "lucide-react";
+import { GraduationCap, Award, Trophy, ShieldCheck } from "lucide-react";
 import GlassCard from "../ui/GlassCard.jsx";
 import SectionHeader from "../ui/SectionHeader.jsx";
 import { Section } from "../layout/Section.jsx";
@@ -10,8 +10,9 @@ import { useStagger, useStaggerItem, VIEWPORT } from "../../lib/motion.js";
 /**
  * Credentials — education + certifications as quiet glass cards. Real entries
  * from the live portfolio: degree, national hackathon award, ERP trainings,
- * accounting and ICDL certifications. Verification buttons appear only when a
- * real public link exists in the data file.
+ * accounting and ICDL certifications. Each card is labelled by its data
+ * `kind` (degree / award / certification) so a training never reads as a
+ * degree. Verification buttons appear only when a real public link exists.
  */
 export default function Credentials() {
   const { t } = useTranslation();
@@ -61,11 +62,12 @@ export default function Credentials() {
                   <h3 className="mt-2 font-display text-xl font-semibold text-ink">
                     {copy?.name}
                   </h3>
-                  <p className="mt-1.5 text-sm text-ink-3">
-                    {copy?.org} · {copy?.date}
+                  <p className="mt-1.5 text-sm text-ink-3">{copy?.org}</p>
+                  <p className="mt-1 font-mono text-xs font-medium tracking-wide text-accent-light">
+                    {copy?.date}
                   </p>
                   {copy?.detail ? (
-                    <p className="mt-1 text-sm text-accent-light">{copy.detail}</p>
+                    <p className="mt-1 text-sm text-ink-3">{copy.detail}</p>
                   ) : null}
                 </div>
                 {verifyButton(entry.verify)}
@@ -76,20 +78,28 @@ export default function Credentials() {
 
         {credentials.certifications.map((entry) => {
           const copy = t(`credentials.items.${entry.id}`, { returnObjects: true });
+          /* The award is an achievement, not a training certificate — the
+             label and icon come from the data `kind`. */
+          const isAward = entry.kind === "award";
+          const LabelIcon = isAward ? Trophy : Award;
           return (
             <motion.div key={entry.id} variants={item}>
-              <GlassCard variant="flat" className="flex h-full flex-col p-7">
+              <GlassCard
+                variant="flat"
+                className={`flex h-full flex-col p-7 ${isAward ? "border-accent/25" : ""}`}
+              >
                 <span className="icon-bubble">
-                  <Award size={20} aria-hidden="true" />
+                  <LabelIcon size={20} aria-hidden="true" />
                 </span>
                 <p className="mt-5 text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-3">
-                  {t("credentials.certifications")}
+                  {t(`credentials.${isAward ? "award" : "certifications"}`)}
                 </p>
                 <h3 className="mt-2 font-display text-lg font-semibold leading-snug text-ink">
                   {copy?.name}
                 </h3>
-                <p className="mt-1.5 text-sm text-ink-3">
-                  {copy?.org} · {copy?.date}
+                <p className="mt-1.5 text-sm text-ink-3">{copy?.org}</p>
+                <p className="mt-1 font-mono text-xs font-medium tracking-wide text-ink-3">
+                  {copy?.date}
                 </p>
                 {verifyButton(entry.verify)}
               </GlassCard>
