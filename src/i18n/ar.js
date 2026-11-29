@@ -9,7 +9,19 @@ const ar = {
     openMenu: "فتح قائمة التنقل",
     closeMenu: "إغلاق قائمة التنقل",
     language: "اللغة",
+    close: "إغلاق",
     backToTop: "العودة إلى الأعلى",
+  },
+
+  commands: {
+    title: "قائمة الأوامر",
+    open: "فتح قائمة الأوامر",
+    placeholder: "اكتب أمرًا أو ابحث…",
+    empty: "لا توجد أوامر مطابقة",
+    navigate: "تنقّل",
+    select: "اختيار",
+    dismiss: "إغلاق",
+    switchLang: "تبديل اللغة",
   },
 
   nav: {
@@ -181,6 +193,13 @@ const ar = {
       private_academic: "خاص · مشروع أكاديمي / بحثي",
     },
     confidential: "كود خاص بالمشروع",
+    caseStudy: "دراسة الحالة",
+    modal: {
+      overview: "نبذة عامة",
+      highlights: "أبرز النقاط",
+      tech: "التقنيات",
+      result: "النتيجة",
+    },
     demo: "معاينة حية",
     source: "عرض على GitHub",
     items: {
@@ -389,6 +408,7 @@ const ar = {
   footer: {
     role: "مطوّر متكامل · وكلاء الذكاء الاصطناعي والأتمتة",
     tagline: "أنظمة إنتاجية وذكاء اصطناعي تطبيقي.",
+    status: "متاح للعمل · عن بُعد عالميًا · اليمن · UTC+3",
     nav: "التنقل",
     connect: "تواصل",
     rights: "جميع الحقوق محفوظة.",

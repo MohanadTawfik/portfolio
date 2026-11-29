@@ -81,7 +81,7 @@ export default function Expertise() {
                 {ni > 0 ? (
                   <ChevronRight size={14} className="flow-arrow rtl-flip" />
                 ) : null}
-                <span className="flow-node" data-primary={ni === 0}>
+                <span className="flow-node" data-primary={ni === 0} style={{ "--fi": ni }}>
                   {node}
                 </span>
               </span>

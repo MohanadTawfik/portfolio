@@ -2,6 +2,7 @@ import { motion, useTransform } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import { ArrowDown, Download } from "lucide-react";
 import Button from "../ui/Button.jsx";
+import HeroSystem from "./HeroSystem.jsx";
 import { profile } from "../../data/profile.js";
 import {
   useStagger,
@@ -149,6 +150,9 @@ export default function Hero() {
             className="relative mx-auto w-full max-w-sm lg:max-w-md"
             aria-hidden={profile.photo ? undefined : true}
           >
+            {/* Signature "engineering system" circuit behind the portrait */}
+            <HeroSystem />
+
             {/* Ambient blue light pooled behind the card */}
             <div
               aria-hidden="true"

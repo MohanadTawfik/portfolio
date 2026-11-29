@@ -203,3 +203,49 @@ overflow (0px measured at 320/375/414/768/1024/1280/1440).
 **Reduced motion**: verified — halo `display:none`, scroll progress removed,
 tilt transforms none, variants collapse to static; CSS block also kills
 `.hero-halo`/`.aurora`/`.pulse-dot` animations.
+
+---
+
+## Addendum 4 — product-level refinement pass
+
+**Project data cleanup (audit findings)**
+- The hover quick-preview overlay on project cards re-rendered the status,
+  badge and tech chips already visible on the same card — removed, along with
+  its CSS. One label source per fact.
+- The Plants card carried a "Live Demo" chip while its action row already had
+  a real "Live demo" link — chip removed from the data (action kept).
+- Cards now follow the requested hierarchy: category, status, metric (only
+  when real), period, title, description, technologies, actions.
+
+**Case-study dialog** (new, `ProjectDetail.jsx` + `useDialogA11y.js`)
+- Every project card gained a "Case study" action; the dialog renders ONLY
+  existing data: overview (summary), highlights, technology, and a result
+  block that appears exclusively for numeric metrics. Problem/Solution/
+  Architecture sections are intentionally absent — no such data exists and
+  nothing was invented. Private work shows its confidentiality status.
+- Focus trap, Escape, backdrop click, body scroll lock (position preserved),
+  focus restore to the trigger; banner reuses the card artwork; bilingual.
+
+**Command palette** (new, `CommandPalette.jsx`)
+- Ctrl/Cmd+K (global), search field, ↑/↓/Home/End/↵/Esc, listbox/combobox
+  ARIA pattern, trapped focus, scroll position untouched. Commands: the seven
+  sections, Download CV, Switch language. Reuses `nav.*` labels — no new
+  section copy. Desktop-only trigger button (⌘K) in the navbar; the panel
+  itself is responsive.
+
+**Hero signature visual** (new, `HeroSystem.jsx`)
+- Five capability nodes (API · AI · NLP · Automation · ERP) wired by dashed
+  SVG circuits drifting slowly around the spatial portrait. CSS/SVG only
+  (stroke-dashoffset + border-color), no listeners, no WebGL, aria-hidden,
+  md+ only (mobile keeps the portrait clean), static under reduced motion.
+
+**Other refinements**
+- Skills flow chains gained a staggered accent wave (`--fi` delay) — CSS only.
+- Footer gained a quiet live-status line: "Open to work · Remote worldwide ·
+  Yemen · UTC+3" (all facts already on the site).
+- All new UI ships in EN and AR; verified: RTL layout, Arabic palette/modal
+  labels, focus management, reduced-motion kill list extended.
+
+**Verified**: 0px horizontal overflow at 320/375/414/768/1024/1440, system
+nodes never clipped, no console errors, reduced-motion disables every new
+animation, palette fits at 375px.

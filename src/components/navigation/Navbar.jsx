@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { AnimatePresence, motion } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { Menu, Search, X } from "lucide-react";
 import { Github, Linkedin } from "../ui/BrandIcons.jsx";
 import { profile } from "../../data/profile.js";
 import LanguageSwitch from "./LanguageSwitch.jsx";
@@ -18,7 +18,7 @@ const NAV_ITEMS = [
   { id: "contact", key: "nav.contact" },
 ];
 
-export default function Navbar() {
+export default function Navbar({ onOpenCommands }) {
   const { t } = useTranslation();
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState("home");
@@ -101,6 +101,16 @@ export default function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2.5">
+          <button
+            type="button"
+            onClick={onOpenCommands}
+            aria-label={t("commands.open")}
+            aria-keyshortcuts="Control+K Meta+K"
+            className="hidden h-9 items-center gap-2 rounded-full border border-line bg-white/[0.04] px-3 text-xs font-medium text-ink-3 transition-colors hover:border-white/25 hover:text-ink md:inline-flex"
+          >
+            <Search size={13} aria-hidden="true" />
+            <span aria-hidden="true" className="cmd-kbd">⌘K</span>
+          </button>
           <LanguageSwitch />
           <Button
             variant="primary"

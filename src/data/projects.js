@@ -78,7 +78,8 @@ export const projects = [
     visual: "dashboard",
     category: "fullstack",
     status: "open_source",
-    badge: "Live Demo",
+    /* No badge: the card already carries a real "Live demo" action link,
+       and a duplicate label would violate the no-duplication rule. */
     tech: ["React.js", "Tailwind CSS", "Vercel"],
     links: {
       demo: "https://diseases-of-plants.vercel.app",

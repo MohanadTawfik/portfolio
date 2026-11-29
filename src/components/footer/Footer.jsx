@@ -38,6 +38,11 @@ export default function Footer() {
             <p className="mt-5 max-w-xs text-sm leading-relaxed text-ink-3">
               {t("footer.tagline")}
             </p>
+            {/* Live status micro-component — quiet, factual, from profile data */}
+            <p className="mt-4 inline-flex items-center gap-2.5 text-[11px] font-medium tracking-wide text-ink-3">
+              <span aria-hidden="true" className="pulse-dot h-1.5 w-1.5 flex-none rounded-full bg-success" />
+              {t("footer.status")}
+            </p>
           </div>
 
           <nav aria-label={t("footer.nav")}>

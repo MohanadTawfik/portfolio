@@ -2,26 +2,29 @@ import { useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import { AnimatePresence } from "framer-motion";
 import { useTranslation } from "react-i18next";
-import { ExternalLink, Lock } from "lucide-react";
+import { BookOpen, ExternalLink, Lock } from "lucide-react";
 import { Github } from "../ui/BrandIcons.jsx";
 import GlassCard from "../ui/GlassCard.jsx";
 import Button from "../ui/Button.jsx";
 import SectionHeader from "../ui/SectionHeader.jsx";
 import { Section } from "../layout/Section.jsx";
 import ProjectVisual from "./ProjectVisual.jsx";
+import ProjectDetail from "./ProjectDetail.jsx";
 import { projects } from "../../data/projects.js";
 import { useStagger, useStaggerItem, useTilt, VIEWPORT } from "../../lib/motion.js";
 
 /**
  * Selected projects — curated product showcase with category filters,
  * status/metric badges and real links only. Confidential work renders a muted
- * note instead of dead CTAs; private repositories are never linked.
+ * note instead of dead CTAs; private repositories are never linked. Every
+ * card opens a case-study dialog built strictly from the same real data.
  */
 export default function Projects() {
   const { t } = useTranslation();
   const parent = useStagger(0.1, 0.05);
   const item = useStaggerItem();
   const [filter, setFilter] = useState("all");
+  const [selected, setSelected] = useState(null);
 
   const filters = useMemo(() => {
     const order = ["all", "ai", "erp", "fullstack", "mobile"];
@@ -39,44 +42,45 @@ export default function Projects() {
     .filter((p) => !p.featured)
     .filter((p) => filter === "all" || p.category === filter);
 
-  const renderLinks = (links, confidential) => {
-    if (links?.demo || links?.repo) {
-      return (
-        <div className="mt-6 flex flex-wrap items-center gap-3">
-          {links?.demo ? (
-            <Button
-              variant="outline"
-              href={links.demo}
-              target="_blank"
-              rel="noopener noreferrer"
-              icon={ExternalLink}
-            >
-              {t("projects.demo")}
-            </Button>
-          ) : null}
-          {links?.repo ? (
-            <Button
-              variant="ghost"
-              href={links.repo}
-              target="_blank"
-              rel="noopener noreferrer"
-              icon={Github}
-            >
-              {t("projects.source")}
-            </Button>
-          ) : null}
-        </div>
-      );
-    }
-    if (confidential) {
-      return (
-        <p className="mt-8 inline-flex items-center gap-2 rounded-full border border-dashed border-line px-4 py-2 text-xs font-medium text-ink-3">
-          <Lock size={13} aria-hidden="true" />
-          {t("projects.confidential")}
-        </p>
-      );
-    }
-    return null;
+  /* One action row per card: case study first, then real links, or the
+     confidentiality note when there are no links. */
+  const renderActions = (project) => {
+    const { links, confidential } = project;
+    return (
+      <div className="mt-6 flex flex-wrap items-center gap-3">
+        <Button variant="outline" icon={BookOpen} onClick={() => setSelected(project)}>
+          {t("projects.caseStudy")}
+        </Button>
+        {links?.demo ? (
+          <Button
+            variant="outline"
+            href={links.demo}
+            target="_blank"
+            rel="noopener noreferrer"
+            icon={ExternalLink}
+          >
+            {t("projects.demo")}
+          </Button>
+        ) : null}
+        {links?.repo ? (
+          <Button
+            variant="ghost"
+            href={links.repo}
+            target="_blank"
+            rel="noopener noreferrer"
+            icon={Github}
+          >
+            {t("projects.source")}
+          </Button>
+        ) : null}
+        {confidential && !(links?.demo || links?.repo) ? (
+          <p className="inline-flex items-center gap-2 rounded-full border border-dashed border-line px-4 py-2 text-xs font-medium text-ink-3">
+            <Lock size={13} aria-hidden="true" />
+            {t("projects.confidential")}
+          </p>
+        ) : null}
+      </div>
+    );
   };
 
   return (
@@ -136,6 +140,9 @@ export default function Projects() {
                   <div className="flex flex-wrap items-center gap-3">
                     <span className="eyebrow py-1.5">{t("projects.featured")}</span>
                     <span className="badge text-xs text-ink-3">
+                      {t(`projects.filters.${visibleFeatured.category}`)}
+                    </span>
+                    <span className="badge text-xs text-ink-3">
                       {t(`projects.status.${visibleFeatured.status}`)}
                     </span>
                     {visibleFeatured.badge ? (
@@ -180,7 +187,7 @@ export default function Projects() {
                     ))}
                   </ul>
 
-                  {renderLinks(visibleFeatured.links, visibleFeatured.confidential)}
+                  {renderActions(visibleFeatured)}
                 </div>
               </div>
             </GlassCard>
@@ -213,23 +220,12 @@ export default function Projects() {
                 >
                   <div className={`relative flex min-w-0 items-center overflow-hidden ${completesRow ? "lg:w-[44%] lg:flex-none" : ""}`}>
                     <ProjectVisual variant={project.visual} fill={Boolean(completesRow)} />
-                    {/* Quick preview — existing data only, hover-revealed (§12) */}
-                    <div className="quick-preview">
-                      {project.badge ? (
-                        <span className="qp-chip">{project.badge}</span>
-                      ) : null}
-                      <span className="qp-chip" data-kind="tech">
-                        {t(`projects.status.${project.status}`)}
-                      </span>
-                      {project.tech.slice(0, 3).map((tech) => (
-                        <span key={tech} className="qp-chip" data-kind="tech">
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
                   </div>
                   <div className={`flex min-w-0 flex-1 flex-col ${completesRow ? "lg:justify-center" : ""}`}>
                     <div className={`flex flex-wrap items-center gap-2.5 ${completesRow ? "lg:pt-0 pt-6" : "pt-6"}`}>
+                      <span className="badge text-xs text-ink-3">
+                        {t(`projects.filters.${project.category}`)}
+                      </span>
                       <span className="badge text-xs text-ink-3">
                         {t(`projects.status.${project.status}`)}
                       </span>
@@ -260,7 +256,7 @@ export default function Projects() {
                       ))}
                     </ul>
                     <div className="mt-auto pt-2">
-                      {renderLinks(project.links, project.confidential)}
+                      {renderActions(project)}
                     </div>
                   </div>
                 </GlassCard>
@@ -269,6 +265,11 @@ export default function Projects() {
           })}
         </AnimatePresence>
       </motion.div>
+
+      {/* Case-study dialog — same real data, no new content */}
+      <AnimatePresence>
+        {selected ? <ProjectDetail project={selected} onClose={() => setSelected(null)} /> : null}
+      </AnimatePresence>
     </Section>
   );
 }

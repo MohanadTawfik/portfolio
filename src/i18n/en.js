@@ -9,7 +9,19 @@ const en = {
     openMenu: "Open navigation menu",
     closeMenu: "Close navigation menu",
     language: "Language",
+    close: "Close",
     backToTop: "Back to top",
+  },
+
+  commands: {
+    title: "Command menu",
+    open: "Open command menu",
+    placeholder: "Type a command or search…",
+    empty: "No matching commands",
+    navigate: "Navigate",
+    select: "Select",
+    dismiss: "Close",
+    switchLang: "Switch language",
   },
 
   nav: {
@@ -182,6 +194,13 @@ const en = {
       private_academic: "Private · Academic / Research",
     },
     confidential: "Confidential source",
+    caseStudy: "Case study",
+    modal: {
+      overview: "Overview",
+      highlights: "Highlights",
+      tech: "Technology",
+      result: "Result",
+    },
     demo: "Live demo",
     source: "View on GitHub",
     items: {
@@ -392,6 +411,7 @@ const en = {
   footer: {
     role: "Full-Stack Developer · AI Agents & Automation",
     tagline: "Production systems & applied AI.",
+    status: "Open to work · Remote worldwide · Yemen · UTC+3",
     nav: "Navigate",
     connect: "Connect",
     rights: "All rights reserved.",
