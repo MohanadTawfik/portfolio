@@ -25,12 +25,12 @@ const en = {
   },
 
   nav: {
-    home: "Home",
     about: "About",
     expertise: "Skills",
     projects: "Projects",
     github: "GitHub",
     experience: "Experience",
+    credentials: "Credentials",
     contact: "Contact",
     hireMe: "Hire Me",
     ariaLabel: "Primary navigation",
@@ -73,8 +73,6 @@ const en = {
     title: "Turning manual processes into software that runs itself.",
     intro:
       "Software Engineer (B.Sc., Taiz University) shipping AI platforms, REST APIs, ERP systems, and workflow automation for real businesses. Since 2022, I have partnered with 15+ clients across accounting, tourism, and e-commerce with a 100% on-time delivery record.",
-    intro2:
-      "I combine full-stack architecture with practical AI agent workflows — bridging business logic, clean interfaces, and measurable operational speed.",
     philosophyLabel: "What sets my engineering apart",
     philosophy:
       "I combine full-stack architecture with practical AI agent workflows (tool-calling, webhooks, n8n, Arabic NLP) and domain fluency in financial accounting and ERP systems — bridging business logic, clean interfaces, and measurable operational speed.",

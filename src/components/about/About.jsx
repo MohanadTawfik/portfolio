@@ -51,9 +51,6 @@ export default function About() {
               <p className="font-display text-2xl font-medium leading-snug tracking-display text-ink md:text-[1.75rem]">
                 {t("about.intro")}
               </p>
-              <p className="mt-6 max-w-xl text-base leading-relaxed text-ink-2">
-                {t("about.intro2")}
-              </p>
             </div>
             <div className="mt-8 flex items-center gap-4 border-t border-white/5 pt-7">
               <span className="flex h-11 w-11 items-center justify-center rounded-full border border-line bg-gradient-to-b from-accent-soft to-transparent font-display text-sm font-bold text-accent-light">

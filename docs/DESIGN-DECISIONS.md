@@ -444,3 +444,67 @@ dist ships index.html + favicon.svg + og.png + robots.txt + sitemap.xml +
 hashed assets with relative base for Vercel. Remaining known TODO (unchanged
 from earlier phases): drop the owner's `cv.pdf` into `public/` — the CV
 buttons point at `./cv.pdf` and stay inert until the file exists.
+---
+
+## Addendum 9 — Phase 5: final recruiter review & conversion optimization
+
+**Method.** Full recruiter-perspective audit via live DOM inspection
+(first-viewport content + typography scale, all sections, links, filters,
+dialogs) before any edit. Three genuine weaknesses found; everything else
+was already strong and was left untouched. No redesign, no palette,
+architecture, framework or content changes.
+
+**Fix 1 — About duplicate paragraph (§16 repetition audit).** `about.intro2`
+and `about.philosophy` opened with the same sentence and shared the same
+"bridging business logic..." tail. `intro2` removed from EN, AR and the
+render; the fuller `philosophy` text (under "What sets my engineering
+apart") remains — no information lost.
+
+**Fix 2 — Credentials in navigation (§15).** Phase 5 explicitly requires
+Credentials reachable from nav. It was intentionally excluded in an earlier
+phase ("reached by scrolling"). Added via the canonical `navSections`
+registry, so Navbar, Footer, command palette and scrollspy all stay in sync
+from one source. Home remains reachable via the (aria-labelled) logo link.
+Measured constraint: at 1024px the nav ended at x=715 and the right control
+cluster at x=995, so the eighth link would collide — the desktop-nav
+breakpoint moved lg→xl (1024px now gets the hamburger; mobile menu,
+palette and footer already included Credentials via the same registry).
+
+**Fix 3 — CV download was a broken asset (§13, recruiter Q7).** The
+`Download CV` CTA (Hero + command palette) pointed at `./cv.pdf`, but the
+file was never shipped: the SPA fallback served `index.html` as
+`cv.pdf` (recruiters would save an HTML file). The owner's original CV was
+never retrievable (the fetched `cv.bin` sources were 404 pages), so a
+1-page ATS-friendly CV was generated strictly from the portfolio's verified
+data layer (identity, summary, 5 experience entries, education, 3 selected
+projects with real repo/demo links, skills in the existing categories,
+certifications + the national award with kind-correct labels). Accent =
+the portfolio's canonical blue #3B82F6. pdf_qa: PASS (fonts embedded, no
+overflow, symmetric margins, 95% page fill, single page, clean text
+extraction for ATS parsers). The CTA now downloads a real PDF in
+production.
+
+**Verified already strong (no changes).** Hero passes the 10-second test
+(availability badge → name 84px → role → value proposition → 3 CTAs →
+verified stat pairs → core stack) on desktop and 390px mobile. Projects:
+exactly one featured card, filters keyboard-accessible with aria-pressed
+and counts, case-study dialog delivers What/Why/How/Evidence/Action with
+real metrics (90%+ NER, 15,000+ samples), confidential work honestly
+labelled with no invented links. Experience: 5 roles, 18 concise bullets,
+zero long paragraphs. GitHub complements Projects (live public stats 18
+repos / 2 followers + graph + 6 repos) rather than duplicating it. Contact:
+WhatsApp/email/LinkedIn/GitHub all primary-path. Light-mode tokens remain
+organizational-only (site is dark by design, unchanged from earlier
+phases).
+
+**Validation.** `npm run build` clean; check_data.mjs ALL CHECKS PASSED;
+22 links vs Phase 4's verified 21 (all preserved + new #credentials);
+0px horizontal overflow at 320/375/390/430/768/1024/1280/1440 in both LTR
+and RTL; EN/AR switching + persistence verified; Credentials anchor scrolls
+correctly; console error-free; prefers-reduced-motion block present;
+GitHub API live data rendering with cache.
+
+**Remaining known limitation.** The generated CV is a faithful single-page
+summary of the portfolio's verified data, not the owner's designed CV
+document. If Mohanad has a preferred PDF, dropping it into `public/cv.pdf`
+replaces it with zero code changes (same path, same name).

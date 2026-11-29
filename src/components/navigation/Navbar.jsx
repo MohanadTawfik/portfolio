@@ -100,7 +100,7 @@ export default function Navbar({ onOpenCommands }) {
   return (
     <header className="fixed inset-x-0 top-4 z-50 flex justify-center px-4">
       <div className={`nav-shell flex w-full max-w-site items-center justify-between gap-3 ps-4 pe-3 ${scrolled ? "is-scrolled compact" : ""}`}>
-        <a href="#home" className="flex items-center gap-3" aria-label={`${profile.name} — ${t("nav.home")}`}>
+        <a href="#home" className="flex items-center gap-3" aria-label={`${profile.name} — ${t("nav.ariaLabel")} · #home`}>
           <span className="flex h-9 w-9 items-center justify-center rounded-full border border-line bg-gradient-to-b from-accent-soft to-transparent font-display text-xs font-bold text-accent-light">
             {profile.initials}
           </span>
@@ -109,7 +109,7 @@ export default function Navbar({ onOpenCommands }) {
           </span>
         </a>
 
-        <nav aria-label={t("nav.ariaLabel")} className="hidden items-center lg:flex">
+        <nav aria-label={t("nav.ariaLabel")} className="hidden items-center xl:flex">
           {navSections.map((item) => (
             <a
               key={item.id}
@@ -158,7 +158,7 @@ export default function Navbar({ onOpenCommands }) {
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? t("common.closeMenu") : t("common.openMenu")}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line bg-white/[0.04] text-ink transition-colors hover:border-white/25 lg:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line bg-white/[0.04] text-ink transition-colors hover:border-white/25 xl:hidden"
           >
             {open ? <X size={19} aria-hidden="true" /> : <Menu size={19} aria-hidden="true" />}
           </button>
@@ -178,7 +178,7 @@ export default function Navbar({ onOpenCommands }) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="fixed inset-0 z-40 bg-base/90 backdrop-blur-2xl lg:hidden"
+            className="fixed inset-0 z-40 bg-base/90 backdrop-blur-2xl xl:hidden"
             style={{ outline: "none" }}
           >
             <nav aria-label={t("nav.ariaLabel")} className="flex h-full flex-col px-8 pb-10 pt-24">
