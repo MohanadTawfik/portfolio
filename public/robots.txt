@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mohanadtawfik.lovable.app/sitemap.xml
+Sitemap: https://mohanadtawfik.vercel.app/sitemap.xml
