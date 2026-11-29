@@ -33,14 +33,12 @@ export default function About() {
         viewport={VIEWPORT}
         className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-12"
       >
-        {/* Personal introduction — oversized editorial statement (§5) */}
+        {/* Personal introduction — oversized editorial statement (§5).
+            No internal label: the section eyebrow already names this block. */}
         <motion.div variants={item} className="lg:col-span-7">
           <GlassCard className="flex h-full flex-col justify-between p-8 md:p-10">
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-3">
-                {t("about.label")}
-              </p>
-              <p className="mt-6 font-display text-2xl font-medium leading-snug tracking-display text-ink md:text-[1.75rem]">
+              <p className="font-display text-2xl font-medium leading-snug tracking-display text-ink md:text-[1.75rem]">
                 {t("about.intro")}
               </p>
               <p className="mt-6 max-w-xl text-base leading-relaxed text-ink-2">

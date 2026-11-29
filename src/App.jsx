@@ -7,7 +7,7 @@ import Navbar from "./components/navigation/Navbar.jsx";
 import Hero from "./components/hero/Hero.jsx";
 import TrustStrip from "./components/hero/TrustStrip.jsx";
 import About from "./components/about/About.jsx";
-import Expertise from "./components/skills/Expertise.jsx";
+import Expertise from "./components/expertise/Expertise.jsx";
 import Projects from "./components/projects/Projects.jsx";
 import Github from "./components/github/Github.jsx";
 import Experience from "./components/experience/Experience.jsx";

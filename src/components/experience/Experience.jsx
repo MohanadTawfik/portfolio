@@ -91,7 +91,7 @@ export default function Experience() {
                 />
                 <GlassCard variant="flat" className="p-7 md:p-9">
                   <div className="flex flex-wrap items-center gap-3">
-                    <span className="badge font-mono-none text-xs tracking-wide text-ink-2">
+                    <span className="badge font-display text-[13px] font-medium tracking-wide text-ink-2">
                       {copy?.period}
                     </span>
                     {job.current ? (

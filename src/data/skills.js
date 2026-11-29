@@ -1,7 +1,7 @@
 /**
  * Real technical stack — sourced from the live portfolio's Skills section.
  * Tech names are proper nouns and stay untranslated in both languages.
- * Icons are Lucide names rendered in src/components/skills/Expertise.jsx.
+ * Icons are Lucide names rendered in src/components/expertise/Expertise.jsx.
  */
 export const skills = [
   {

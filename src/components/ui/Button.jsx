@@ -39,6 +39,7 @@ export default function Button({
         className={cls}
         {...rest}
         {...motionProps}
+        whileTap={{ scale: 0.985 }}
         rel={external ? "noopener noreferrer" : rest.rel}
       >
         {icon}
@@ -48,7 +49,7 @@ export default function Button({
   }
 
   return (
-    <motion.button className={cls} {...rest} {...motionProps}>
+    <motion.button className={cls} {...rest} {...motionProps} whileTap={{ scale: 0.985 }}>
       {icon}
       <span className="btn-label">{children}</span>
     </motion.button>

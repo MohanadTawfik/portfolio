@@ -78,20 +78,28 @@ export default function Github() {
         {/* Live public stats + profile CTA */}
         <motion.div variants={item}>
           <GlassCard variant="flat" className="flex flex-col gap-6 p-7 md:flex-row md:items-center md:justify-between md:p-8">
-            <div className="flex flex-wrap items-center gap-8">
-              <div>
-                <p className="font-display text-3xl font-semibold text-accent-light">
-                  {stats ? stats.repos : "—"}
-                </p>
-                <p className="mt-1 text-xs text-ink-3">{t("github.stats.repos")}</p>
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-8">
+                <div>
+                  <p className="font-display text-3xl font-semibold text-accent-light">
+                    {stats ? stats.repos : "—"}
+                  </p>
+                  <p className="mt-1 text-xs text-ink-3">{t("github.stats.repos")}</p>
+                </div>
+                <div className="h-10 w-px bg-white/10" aria-hidden="true" />
+                <div>
+                  <p className="font-display text-3xl font-semibold text-accent-light">
+                    {stats ? stats.followers : "—"}
+                  </p>
+                  <p className="mt-1 text-xs text-ink-3">{t("github.stats.followers")}</p>
+                </div>
               </div>
-              <div className="h-10 w-px bg-white/10" aria-hidden="true" />
-              <div>
-                <p className="font-display text-3xl font-semibold text-accent-light">
-                  {stats ? stats.followers : "—"}
+              {/* API unreachable: same live-data-only policy, made explicit */}
+              {failed ? (
+                <p className="mt-3 max-w-md text-xs leading-relaxed text-ink-4">
+                  {t("github.fallbackNotice")}
                 </p>
-                <p className="mt-1 text-xs text-ink-3">{t("github.stats.followers")}</p>
-              </div>
+              ) : null}
             </div>
             <Button
               variant="outline"

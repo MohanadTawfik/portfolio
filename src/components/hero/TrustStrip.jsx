@@ -16,7 +16,7 @@ export default function TrustStrip() {
   return (
     <motion.div variants={variants} initial="hidden" whileInView="show" viewport={VIEWPORT}>
       <Container>
-        <div className="border-y border-white/5 py-7">
+        <div className="flex flex-col gap-6 border-y border-white/5 py-7 md:flex-row md:items-center md:justify-between md:gap-10">
           <ul className="flex flex-wrap items-center gap-x-8 gap-y-3">
             {(Array.isArray(items) ? items : []).map((label) => (
               <li key={label} className="flex items-center gap-3 text-sm font-medium text-ink-2">
@@ -26,7 +26,7 @@ export default function TrustStrip() {
             ))}
           </ul>
 
-          <div className="mt-6 flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3 md:flex-none">
             <span className="text-xs uppercase tracking-[0.16em] text-ink-3">
               {t("trust.connect")}
             </span>
