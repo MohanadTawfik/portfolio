@@ -2,7 +2,15 @@
  * Real technical stack — sourced from the live portfolio's Skills section.
  * Tech names are proper nouns and stay untranslated in both languages.
  * Icons are Lucide names rendered in src/components/expertise/Expertise.jsx.
+ *
+ * @typedef {Object} SkillCategory
+ * @property {string}   id    i18n copy key → expertise.cats.<id> (title, desc)
+ * @property {string}   icon  Lucide icon name, resolved in Expertise.jsx
+ * @property {string}   span  Tailwind grid span class (columns of 6)
+ * @property {string[]} items technology names — exactly what the live site lists
  */
+
+/** @type {SkillCategory[]} */
 export const skills = [
   {
     id: "frontend",

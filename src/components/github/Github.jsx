@@ -41,7 +41,9 @@ export default function Github() {
   useEffect(() => {
     mounted.current = true;
     const ctrl = new AbortController();
-    fetch(`https://api.github.com/users/${profile.github.split("github.com/")[1]}`, {
+    /* Live public stats only; the account name comes from the centralized
+       profile — no component hardcodes it. */
+    fetch(`https://api.github.com/users/${profile.githubUser}`, {
       signal: ctrl.signal,
     })
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
@@ -122,7 +124,7 @@ export default function Github() {
             </h3>
             <div className="mt-6 overflow-x-auto pb-2">
               <img
-                src="https://ghchart.rshah.org/3b82f6/MohanadTawfik"
+                src={`https://ghchart.rshah.org/3b82f6/${profile.githubUser}`}
                 alt={t("github.contributionAlt")}
                 loading="lazy"
                 width="828"

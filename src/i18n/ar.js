@@ -46,7 +46,6 @@ const ar = {
     downloadCV: "تحميل السيرة الذاتية",
     workTogether: "وظّفني الآن",
     photoAlt: "صورة شخصية لمهند توفيق سلطان عبدالعزيز، مطوّر برمجيات متكامل",
-    location: "اليمن · عمل عن بُعد عالمياً",
     float1: "وكلاء الذكاء الاصطناعي",
     float2: "أنظمة ERP",
     stats: {
@@ -92,13 +91,7 @@ const ar = {
     langArabic: "العربية — اللغة الأم",
     langEnglish: "الإنجليزية — فوق المتوسط (B2)",
     educationLabel: "التعليم",
-    degree: "بكالوريوس في هندسة البرمجيات",
-    university: "كلية الحاسبات وتقنية المعلومات — جامعة تعز",
-    specialization: "التخصص: الذكاء الاصطناعي، معالجة اللغات الطبيعية، والأنظمة البرمجية",
-    eduPeriod: "يناير 2020 — أغسطس 2025",
     awardLabel: "تميّز وطني",
-    awardTitle: "المركز الثاني — هاكاثون تطوير الويب 2",
-    awardMeta: "المسابقة الوطنية لواجهات وتجربة المستخدم، اليمن · 2024 (4 جولات تنافسية)",
   },
 
   expertise: {
@@ -347,6 +340,7 @@ const ar = {
         name: "المركز الثاني — هاكاثون تطوير الويب 2",
         org: "المسابقة الوطنية لواجهات وتجربة المستخدم، اليمن",
         date: "2024",
+        detail: "4 جولات تنافسية",
       },
       c1: { name: "تدريب نظام Onyx ERP", org: "شركة Ultimate Solutions", date: "2025" },
       c2: { name: "تدريب نظام Motakamel Plus ERP", org: "شركة Ultimate Solutions", date: "2025" },
@@ -363,45 +357,13 @@ const ar = {
     whatsappCta: "محادثة مباشرة على واتساب",
     whatsappSub: "أسرع استجابة · رسالة مباشرة",
     localTime: "التوقيت المحلي (عدن · UTC+3)",
+    /* Channel values are NOT translated here — they render from
+       src/data/profile.js (email, handles) so each fact has one source.
+       Only the channel titles live in i18n. */
     methods: {
-      whatsapp: {
-        title: "واتساب",
-        value: "(+967) 775-132-702",
-        cta: "ابدأ محادثة",
-      },
-      email: {
-        title: "البريد الإلكتروني",
-        value: "mohanad.t.abdulaziz@gmail.com",
-        cta: "اكتب بريداً",
-      },
-      linkedin: {
-        title: "لينكدإن",
-        value: "linkedin.com/in/mohanadtawfik",
-        cta: "تواصل عبر لينكدإن",
-      },
-      github: {
-        title: "GitHub",
-        value: "@MohanadTawfik",
-        cta: "عرض المستودعات",
-      },
-    },
-    form: {
-      title: "أرسل رسالة",
-      name: "الاسم",
-      email: "البريد الإلكتروني",
-      message: "الرسالة",
-      namePlaceholder: "كيف أخاطبك؟",
-      emailPlaceholder: "you@company.com",
-      messagePlaceholder: "جملتان عن الوظيفة أو المشروع…",
-      send: "إرسال الرسالة",
-      success: "شكراً — رسالتك في طريقها. سأعود إليك قريباً.",
-      mailtoNote:
-        "لا يوجد خادم نماذج مهيأ بعد، لذا سيُفتح تطبيق البريد لديك برسالة جاهزة. اربط Formspree أو Netlify Forms للتسليم داخل الصفحة (docs/MAINTENANCE.md).",
-      errors: {
-        name: "أخبرني باسمك من فضلك.",
-        email: "أدخل بريداً إلكترونياً صحيحاً.",
-        message: "أضف رسالة قصيرة (10 أحرف على الأقل).",
-      },
+      email: { title: "البريد الإلكتروني" },
+      linkedin: { title: "لينكدإن" },
+      github: { title: "GitHub" },
     },
   },
 
@@ -413,13 +375,6 @@ const ar = {
     connect: "تواصل",
     rights: "جميع الحقوق محفوظة.",
     built: "بُني بـ React وTailwind CSS وFramer Motion.",
-  },
-
-  a11y: {
-    primaryNav: "الرئيسي",
-    socials: "حسابات التواصل",
-    form: "نموذج التواصل",
-    heroVisual: "صورة مهند توفيق سلطان عبدالعزيز",
   },
 };
 

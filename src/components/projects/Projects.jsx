@@ -10,7 +10,7 @@ import SectionHeader from "../ui/SectionHeader.jsx";
 import { Section } from "../layout/Section.jsx";
 import ProjectVisual from "./ProjectVisual.jsx";
 import ProjectDetail from "./ProjectDetail.jsx";
-import { projects } from "../../data/projects.js";
+import { projects, projectCategories } from "../../data/projects.js";
 import { useStagger, useStaggerItem, useTilt, VIEWPORT } from "../../lib/motion.js";
 
 /**
@@ -27,7 +27,8 @@ export default function Projects() {
   const [selected, setSelected] = useState(null);
 
   const filters = useMemo(() => {
-    const order = ["all", "ai", "erp", "fullstack", "mobile"];
+    /* Category registry lives in the data layer — the UI only prepends "all". */
+    const order = ["all", ...projectCategories];
     return order
       .map((key) => ({
         key,

@@ -5,16 +5,7 @@ import { Container } from "../layout/Section.jsx";
 import IconButton from "../ui/IconButton.jsx";
 import LanguageSwitch from "../navigation/LanguageSwitch.jsx";
 import { profile } from "../../data/profile.js";
-
-const NAV_LINKS = [
-  ["#home", "nav.home"],
-  ["#about", "nav.about"],
-  ["#expertise", "nav.expertise"],
-  ["#projects", "nav.projects"],
-  ["#github", "nav.github"],
-  ["#experience", "nav.experience"],
-  ["#contact", "nav.contact"],
-];
+import { navSections } from "../../data/sections.js";
 
 /** Minimal premium footer (Phase 26): identity, navigation, connect, language. */
 export default function Footer() {
@@ -50,9 +41,9 @@ export default function Footer() {
               {t("footer.nav")}
             </h2>
             <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2.5">
-              {NAV_LINKS.map(([href, key]) => (
-                <li key={href}>
-                  <a href={href} className="text-sm text-ink-2 transition-colors hover:text-ink">
+              {navSections.map(({ id, key }) => (
+                <li key={id}>
+                  <a href={`#${id}`} className="text-sm text-ink-2 transition-colors hover:text-ink">
                     {t(key)}
                   </a>
                 </li>

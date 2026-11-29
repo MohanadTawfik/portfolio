@@ -46,7 +46,6 @@ const en = {
     downloadCV: "Download CV",
     workTogether: "Hire Me",
     photoAlt: "Portrait of Mohanad Tawfik Sultan Abdulaziz, Full-Stack Developer",
-    location: "Yemen · Remote Worldwide",
     float1: "AI Agents",
     float2: "ERP Systems",
     stats: {
@@ -92,13 +91,7 @@ const en = {
     langArabic: "Arabic — Native",
     langEnglish: "English — Upper Intermediate (B2)",
     educationLabel: "Education",
-    degree: "B.Sc. in Software Engineering",
-    university: "Faculty of Computer and Information Technology, Taiz University",
-    specialization: "Specialization: AI, NLP, and Software Systems",
-    eduPeriod: "Jan 2020 — Aug 2025",
     awardLabel: "National Recognition",
-    awardTitle: "2nd Place Winner — Front-end Web Hackathon 2",
-    awardMeta: "National UI/UX Competition, Yemen · 2024 (4 competitive rounds)",
   },
 
   expertise: {
@@ -350,6 +343,7 @@ const en = {
         name: "2nd Place Winner — Front-end Web Hackathon 2",
         org: "National UI/UX Competition, Yemen",
         date: "2024",
+        detail: "4 competitive rounds",
       },
       c1: { name: "Onyx ERP System Training", org: "Ultimate Solutions", date: "2025" },
       c2: { name: "Motakamel Plus ERP Training", org: "Ultimate Solutions", date: "2025" },
@@ -366,45 +360,13 @@ const en = {
     whatsappCta: "Chat on WhatsApp",
     whatsappSub: "Fastest response · Direct message",
     localTime: "Local time (Asia/Aden · UTC+3)",
+    /* Channel values are NOT translated here — they render from
+       src/data/profile.js (email, handles) so each fact has one source.
+       Only the channel titles live in i18n. */
     methods: {
-      whatsapp: {
-        title: "WhatsApp",
-        value: "(+967) 775-132-702",
-        cta: "Start a conversation",
-      },
-      email: {
-        title: "Email",
-        value: "mohanad.t.abdulaziz@gmail.com",
-        cta: "Write an email",
-      },
-      linkedin: {
-        title: "LinkedIn",
-        value: "linkedin.com/in/mohanadtawfik",
-        cta: "Connect on LinkedIn",
-      },
-      github: {
-        title: "GitHub",
-        value: "@MohanadTawfik",
-        cta: "View repositories",
-      },
-    },
-    form: {
-      title: "Send a message",
-      name: "Name",
-      email: "Email",
-      message: "Message",
-      namePlaceholder: "How should I address you?",
-      emailPlaceholder: "you@company.com",
-      messagePlaceholder: "A couple of sentences about the role or project…",
-      send: "Send message",
-      success: "Thanks — your message is on its way. I'll get back to you soon.",
-      mailtoNote:
-        "No form backend is configured yet, so this opens your email app with the message prefilled. Wire Formspree or Netlify Forms for in-page delivery (docs/MAINTENANCE.md).",
-      errors: {
-        name: "Please tell me your name.",
-        email: "Please enter a valid email address.",
-        message: "Please add a short message (at least 10 characters).",
-      },
+      email: { title: "Email" },
+      linkedin: { title: "LinkedIn" },
+      github: { title: "GitHub" },
     },
   },
 
@@ -416,13 +378,6 @@ const en = {
     connect: "Connect",
     rights: "All rights reserved.",
     built: "Built with React, Tailwind CSS and Framer Motion.",
-  },
-
-  a11y: {
-    primaryNav: "Primary",
-    socials: "Social profiles",
-    form: "Contact form",
-    heroVisual: "Portrait of Mohanad Tawfik Sultan Abdulaziz",
   },
 };
 

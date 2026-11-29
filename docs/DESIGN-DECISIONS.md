@@ -266,3 +266,62 @@ domain swap.
 body, Space Grotesk headings, IBM Plex Mono kbd; 0px horizontal overflow
 at 320/375/768/1024/1440; Arabic RTL switches fonts correctly and
 overflows nowhere.
+---
+
+## Addendum 6 — Phase 2: data architecture + content integrity
+
+**Scope rule.** Phase 2 touches data and content architecture only: no
+visual redesign, no palette/typography/spacing changes, no new
+dependencies, no architecture replacement. Every visual detail of Phase 1
+is preserved; the refactor was verified byte-for-byte against the
+pre-refactor render (EN + AR) — the only legitimate diffs were the live
+clock digits.
+
+**What the audit found.** The data layer was already id-driven, but facts
+were duplicated across sources: email/phone/handles lived in both
+`profile.js` and the i18n `contact.methods.*` values; the degree and the
+national award existed twice (About keys vs `credentials.items.*`); repo
+URLs were hardcoded twice (projects.js and repos.js); the section list was
+defined three times (Navbar, Footer, CommandPalette); Contact parsed its
+own URLs with fabricated fallback handles ("your-username") if parsing
+failed; and the dictionaries carried dead keys (`hero.location`,
+`contact.form.*` for a form that no longer renders, `a11y.*`,
+`about.degree/university/…`).
+
+**New architecture.** `profile.js` now treats handles as root facts —
+`githubUser`, `linkedinHandle` — with `github`/`linkedin` derived and a
+`githubRepoUrl(slug)` helper every repo link flows through. New
+`sections.js` exports `navSections`, the single navigation registry
+consumed by Navbar, Footer and the command palette. `projects.js` exports
+`projectCategories` (canonical enums; UI prepends "all") and drops the
+empty-string link convention: confidential projects simply have no
+`links` key — absence, not `""`. `certifications.js` adds a conservative
+`kind` (`degree | award | certification`) — nothing was upgraded or
+reclassified; it exists so About.jsx can find the award without hardcoding
+an id. Every data file carries JSDoc typedefs documenting the contract
+(`docs/DATA-MODEL.md` is the full reference).
+
+**Fabrication protection.** No metric, project, credential, employer,
+date or link was invented, altered or "rounded up". The Contact fallback
+handles ("/in/your-username") were removed as potential fabrication.
+Missing links stay missing; `verify: ""` stays empty; `cvFile` still
+awaits `public/cv.pdf`. Project badges remain the owner's published
+metrics, unchanged.
+
+**i18n.** Dead keys removed in both languages (213 keys, mirrored 1:1).
+Channel values (email, phone, handles, URLs) now render exclusively from
+`profile.js` — only labels are translated. The award's "4 competitive
+rounds" detail moved from the deleted `about.awardMeta` into
+`credentials.items.award1.detail` (single source, rendered by both About
+and the parity-checked render). Raw enums never appear on screen; they map
+to `projects.filters.*` / `projects.status.*` labels in both languages.
+
+**Validation.** New `scripts/check_data.mjs` (zero-dependency, CI-ready)
+enforces the invariants: EN/AR key parity, data-id ⇄ i18n copy matching
+both directions (no dead copy), canonical category/status enums with
+localized labels, confidential-projects-carry-no-links, repo URLs derived
+from the profile root, navSections resolving to real DOM ids, and no
+hardcoded identity values in components. All checks green; `npm run build`
+clean; rendered-output diff vs baseline: only the live clock (EN and AR);
+links identical (21 unique per language); filters, case-study dialog,
+command palette, RTL and 320–1440px overflow all verified live.

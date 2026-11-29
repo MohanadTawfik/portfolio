@@ -5,18 +5,30 @@ import { Briefcase, Download, Home, Languages, LayoutGrid, Mail, Search, User, C
 import { Github } from "../ui/BrandIcons.jsx";
 import { changeLanguage } from "../../i18n/index.js";
 import { profile } from "../../data/profile.js";
+import { navSections } from "../../data/sections.js";
 import { useDialogA11y } from "../../lib/useDialogA11y.js";
 import { EASE } from "../../lib/motion.js";
 
-const SECTIONS = [
-  { id: "home", key: "nav.home", icon: Home, keywords: "home start top" },
-  { id: "about", key: "nav.about", icon: User, keywords: "about bio education" },
-  { id: "expertise", key: "nav.expertise", icon: Cpu, keywords: "skills stack tech" },
-  { id: "projects", key: "nav.projects", icon: LayoutGrid, keywords: "projects work portfolio" },
-  { id: "github", key: "nav.github", icon: Github, keywords: "github repos code" },
-  { id: "experience", key: "nav.experience", icon: Briefcase, keywords: "experience jobs timeline" },
-  { id: "contact", key: "nav.contact", icon: Mail, keywords: "contact email whatsapp hire" },
-];
+/* Per-section icons + search keywords — ids come from the central
+   navSections registry so the palette can never drift from the navbar. */
+const SECTION_ICONS = {
+  home: Home,
+  about: User,
+  expertise: Cpu,
+  projects: LayoutGrid,
+  github: Github,
+  experience: Briefcase,
+  contact: Mail,
+};
+const SECTION_KEYWORDS = {
+  home: "home start top",
+  about: "about bio education",
+  expertise: "skills stack tech",
+  projects: "projects work portfolio",
+  github: "github repos code",
+  experience: "experience jobs timeline",
+  contact: "contact email whatsapp hire",
+};
 
 /**
  * Command palette — ⌘K / Ctrl+K opens a searchable, fully keyboard-driven
@@ -72,11 +84,11 @@ export default function CommandPalette({ open, onToggle, onClose }) {
       a.click();
       a.remove();
     };
-    const list = SECTIONS.map(({ id, key, icon, keywords }) => ({
+    const list = navSections.map(({ id, key }) => ({
       id,
-      icon,
+      icon: SECTION_ICONS[id] || Search,
       label: t(key),
-      keywords,
+      keywords: SECTION_KEYWORDS[id] || id,
       run: () => goTo(id),
     }));
     list.push({

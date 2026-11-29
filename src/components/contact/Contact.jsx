@@ -43,13 +43,13 @@ export default function Contact() {
       ? profile.whatsappPrefillAr
       : profile.whatsappPrefill;
   const whatsappHref = `https://wa.me/${profile.whatsapp}?text=${encodeURIComponent(whatsappPrefill)}`;
-  const linkedinHandle = profile.linkedin.split("/in/")[1] || "/in/your-username";
-  const githubHandle = "@" + (profile.github.split("github.com/")[1] || "your-username");
 
+  /* Channel values come from the centralized profile handles — no component
+     parses or re-hardcodes account names. */
   const methods = [
     { id: "email", icon: Mail, href: `mailto:${profile.email}`, value: profile.email },
-    { id: "linkedin", icon: Linkedin, href: profile.linkedin, value: linkedinHandle },
-    { id: "github", icon: Github, href: profile.github, value: githubHandle },
+    { id: "linkedin", icon: Linkedin, href: profile.linkedin, value: profile.linkedinHandle },
+    { id: "github", icon: Github, href: profile.github, value: `@${profile.githubUser}` },
   ];
 
   return (

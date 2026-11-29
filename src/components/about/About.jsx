@@ -5,18 +5,28 @@ import GlassCard from "../ui/GlassCard.jsx";
 import SectionHeader from "../ui/SectionHeader.jsx";
 import { Section } from "../layout/Section.jsx";
 import { profile } from "../../data/profile.js";
+import { credentials } from "../../data/certifications.js";
 import { useStagger, useStaggerItem, VIEWPORT } from "../../lib/motion.js";
 
 /**
  * About as a Bento composition — no wall of text. Real blocks only:
  * introduction · engineering differentiator · focus areas · education ·
- * national award · languages · location.
+ * national award · languages · location. Education and award facts are
+ * consumed from the credentials data (credentials.items.<id>) so they have
+ * exactly one source, shared with the Credentials section.
  */
 export default function About() {
   const { t } = useTranslation();
   const parent = useStagger(0.1, 0.05);
   const item = useStaggerItem();
   const focus = t("about.focus", { returnObjects: true });
+  /* The About page frames the degree and the award as highlights; ids come
+     from the same data file the Credentials section renders. */
+  const education = t(`credentials.items.${credentials.education[0].id}`, { returnObjects: true });
+  const award = t(
+    `credentials.items.${credentials.certifications.find((c) => c.kind === "award").id}`,
+    { returnObjects: true }
+  );
 
   return (
     <Section id="about" labelledBy="about-title" pad="py-20 md:py-28">
@@ -101,14 +111,14 @@ export default function About() {
               </p>
             </div>
             <h3 className="mt-6 font-display text-xl font-semibold text-ink">
-              {t("about.degree")}
+              {education?.name}
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-ink-2">
-              {t("about.university")}
+              {education?.org}
             </p>
-            <p className="mt-1.5 text-sm text-ink-3">{t("about.specialization")}</p>
+            <p className="mt-1.5 text-sm text-ink-3">{education?.detail}</p>
             <p className="mt-3 text-xs font-medium tracking-wide text-accent-light">
-              {t("about.eduPeriod")}
+              {education?.date}
             </p>
           </GlassCard>
         </motion.div>
@@ -125,10 +135,11 @@ export default function About() {
               </p>
             </div>
             <h3 className="mt-6 font-display text-xl font-semibold leading-snug text-ink">
-              {t("about.awardTitle")}
+              {award?.name}
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-ink-3">
-              {t("about.awardMeta")}
+              {award?.org} · {award?.date}
+              {award?.detail ? ` (${award.detail})` : ""}
             </p>
           </GlassCard>
         </motion.div>

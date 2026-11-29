@@ -4,19 +4,10 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Menu, Search, X } from "lucide-react";
 import { Github, Linkedin } from "../ui/BrandIcons.jsx";
 import { profile } from "../../data/profile.js";
+import { navSections } from "../../data/sections.js";
 import LanguageSwitch from "./LanguageSwitch.jsx";
 import Button from "../ui/Button.jsx";
 import { EASE } from "../../lib/motion.js";
-
-const NAV_ITEMS = [
-  { id: "home", key: "nav.home" },
-  { id: "about", key: "nav.about" },
-  { id: "expertise", key: "nav.expertise" },
-  { id: "projects", key: "nav.projects" },
-  { id: "github", key: "nav.github" },
-  { id: "experience", key: "nav.experience" },
-  { id: "contact", key: "nav.contact" },
-];
 
 export default function Navbar({ onOpenCommands }) {
   const { t } = useTranslation();
@@ -44,7 +35,7 @@ export default function Navbar({ onOpenCommands }) {
       },
       { rootMargin: "-40% 0px -55% 0px" }
     );
-    NAV_ITEMS.forEach(({ id }) => {
+    navSections.forEach(({ id }) => {
       const el = document.getElementById(id);
       if (el) observer.observe(el);
     });
@@ -80,7 +71,7 @@ export default function Navbar({ onOpenCommands }) {
         </a>
 
         <nav aria-label={t("nav.ariaLabel")} className="hidden items-center lg:flex">
-          {NAV_ITEMS.map((item) => (
+          {navSections.map((item) => (
             <a
               key={item.id}
               href={`#${item.id}`}
@@ -153,7 +144,7 @@ export default function Navbar({ onOpenCommands }) {
           >
             <nav aria-label={t("nav.ariaLabel")} className="flex h-full flex-col px-8 pb-10 pt-24">
               <ul className="flex flex-col gap-1">
-                {NAV_ITEMS.map((item, i) => (
+                {navSections.map((item, i) => (
                   <motion.li
                     key={item.id}
                     initial={{ opacity: 0, y: 14 }}
