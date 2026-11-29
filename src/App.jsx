@@ -48,7 +48,6 @@ export default function App() {
           <Experience />
           <Credentials />
           <Contact />
-          <Footer />
         </Suspense>
       </main>
 
