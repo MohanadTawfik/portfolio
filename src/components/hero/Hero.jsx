@@ -164,12 +164,12 @@ export default function Hero() {
             <motion.div
               aria-hidden="true"
               style={tilt.enabled ? { x: ringX, y: ringY } : undefined}
-              className="depth-ring -right-6 -top-7 hidden h-28 w-28 sm:block"
+              className="depth-ring -end-6 -top-7 hidden h-28 w-28 sm:block"
             />
             <motion.div
               aria-hidden="true"
               style={tilt.enabled ? { x: orbX, y: orbY } : undefined}
-              className="depth-orb -bottom-7 -left-4 hidden h-16 w-16 sm:block"
+              className="depth-orb -bottom-7 -start-4 hidden h-16 w-16 sm:block"
             />
 
             <motion.div

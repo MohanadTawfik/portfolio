@@ -8,7 +8,7 @@ The build output (`dist/`) is a fully static site — any static host works. Thr
    [MAINTENANCE.md](MAINTENANCE.md) for where everything lives.
 2. Put your CV at `public/cv.pdf` — the hero "Download CV" button links there
    (the only remaining content TODO).
-3. The real domain **`mohanadtawfik.lovable.app`** is already set in `index.html`
+3. The real domain **`mohanadtawfik.vercel.app`** is already set in `index.html`
    (canonical, OG/Twitter, JSON-LD), `public/robots.txt`, `public/sitemap.xml` and
    `src/data/profile.js → siteUrl`. If you move to a custom domain later, update
    those same four places.

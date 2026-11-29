@@ -10,7 +10,10 @@
    DESIGN TOKENS — single source of truth (docs/DESIGN-DECISIONS.md)
    ============================================================ */
 @theme {
-  /* Color system — ~85% dark neutral · 10% white/gray · 5% accent-as-light */
+  /* Color system — PRESERVED EXACTLY (Phase 1 color rule): the approved
+     dark + blue identity, only organized into tokens. ~85% dark neutral ·
+     10% white/gray · 5% accent-as-light. Identity changes happen HERE only;
+     no component hardcodes raw hues. */
   --color-base: #050505;
   --color-base-2: #080808;
   --color-surface: #101010;
@@ -20,15 +23,26 @@
   --color-ink-2: #a3a3a3;
   --color-ink-3: #737373;
   --color-ink-4: #5e5e5e;
+  --color-primary: #3b82f6; /* alias of the current accent — same value */
   --color-accent: #3b82f6;
   --color-accent-light: #60a5fa;
   --color-accent-soft: rgba(59, 130, 246, 0.12);
   --color-success: #34d399;
-  --color-error: #ff5c5c;
+  --color-warning: #fbbf24;
+  --color-danger: #ff5c5c;
+  --color-error: #ff5c5c; /* legacy alias */
+  --color-ring: #60a5fa; /* focus ring — same value the UI already used */
+  /* Light-mode tokens — organizational only, unused while the UI is dark;
+     defined so a future theme pass never needs to touch components. */
+  --color-background-light: #ffffff;
+  --color-surface-light: #f0f7ff;
 
-  /* Typography — max two families per language */
-  --font-sans: "Inter", "IBM Plex Sans Arabic", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: "Space Grotesk", "IBM Plex Sans Arabic", "Inter", ui-sans-serif, system-ui, sans-serif;
+  /* Typography — one family per role: Space Grotesk (display), DM Sans
+     (body), IBM Plex Mono (technical), IBM Plex Sans Arabic (RTL).
+     Inter remains the Latin fallback. */
+  --font-sans: "DM Sans", "Inter", "IBM Plex Sans Arabic", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Space Grotesk", "IBM Plex Sans Arabic", "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --tracking-display: -0.02em;
 
   /* Radius system */
@@ -39,7 +53,7 @@
   --radius-2xl: 28px;
   --radius-3xl: 36px;
 
-  /* Shadow & depth */
+  /* Shadow & depth — original values, unchanged */
   --shadow-soft: 0 8px 32px rgba(0, 0, 0, 0.25);
   --shadow-elevated: 0 20px 70px rgba(0, 0, 0, 0.35);
   --shadow-glow: 0 0 80px rgba(59, 130, 246, 0.08);
@@ -81,7 +95,7 @@
   /* Arabic: true RTL typography, not translated English */
   [dir="rtl"] body,
   [dir="rtl"] .font-display {
-    font-family: "IBM Plex Sans Arabic", "Inter", ui-sans-serif, system-ui, sans-serif;
+    font-family: "IBM Plex Sans Arabic", "DM Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
   }
   [dir="rtl"] .font-display,
   [dir="rtl"] .tracking-display {
@@ -98,7 +112,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-accent-light);
+    outline: 2px solid var(--color-ring);
     outline-offset: 3px;
     border-radius: 4px;
   }
@@ -139,6 +153,50 @@
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  /* ---- Phase 1 glass foundation — restrained, token-driven surfaces.
+     Reserved for later phases; existing sections keep their current
+     surfaces until then. Use for: navigation, floating UI, overlays and
+     the few surfaces that deserve emphasis. Not for every card.
+     Tinted to the CURRENT identity: near-black neutral glass, white
+     hairlines — visually consistent with the existing navbar/chips. ---- */
+  .glass-panel {
+    background: rgba(16, 16, 16, 0.55);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--radius-xl);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), var(--shadow-soft);
+  }
+  .glass-card {
+    background: rgba(16, 16, 16, 0.45);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--radius-lg);
+    transition:
+      transform var(--duration-base) var(--ease-premium),
+      border-color var(--duration-base) var(--ease-premium),
+      box-shadow var(--duration-base) var(--ease-premium);
+  }
+  .glass-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(255, 255, 255, 0.18);
+    box-shadow: var(--shadow-elevated);
+  }
+  .glass-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(16, 16, 16, 0.5);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 12.5px;
+    font-weight: 500;
   }
 
   .card {
@@ -283,6 +341,14 @@
   }
   .btn:active {
     transform: translateY(1px) scale(0.99);
+  }
+  /* Disabled — never relies on color alone (cursor + opacity + no motion) */
+  .btn:disabled,
+  .btn[aria-disabled="true"] {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
   }
 
   /* Icon micro-interaction: icons drift in the reading direction on hover */
@@ -720,7 +786,7 @@
     padding-bottom: 0.375rem;
   }
 
-  /* ---- Command palette (⌘K) — kbd hint chip ---- */
+  /* ---- Command palette (⌘K) — kbd hint chip (technical: IBM Plex Mono) ---- */
   .cmd-kbd {
     display: inline-flex;
     align-items: center;
@@ -728,8 +794,9 @@
     border-radius: 7px;
     border: 1px solid rgba(255, 255, 255, 0.14);
     background: rgba(255, 255, 255, 0.04);
+    font-family: var(--font-mono);
     font-size: 10px;
-    font-weight: 600;
+    font-weight: 500;
     letter-spacing: 0.04em;
     color: var(--color-ink-3);
     line-height: 1.5;
@@ -751,9 +818,9 @@
     border-radius: 999px;
     border: 1px solid rgba(255, 255, 255, 0.1);
     background: rgba(8, 8, 8, 0.78);
-    font-family: var(--font-display);
+    font-family: var(--font-mono);
     font-size: 10px;
-    font-weight: 600;
+    font-weight: 500;
     letter-spacing: 0.14em;
     color: var(--color-ink-3);
     white-space: nowrap;

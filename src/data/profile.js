@@ -1,5 +1,5 @@
 /**
- * Real identity — sourced from the live portfolio (mohanadtawfik.lovable.app).
+ * Real identity — sourced from the live portfolio (mohanadtawfik.vercel.app).
  * Every fact the site renders traces back here or to the other files in
  * src/data/. Nothing is hardcoded in components.
  */
@@ -30,7 +30,7 @@ export const profile = {
   github: "https://github.com/MohanadTawfik",
   linkedin: "https://www.linkedin.com/in/mohanadtawfik",
   /** Canonical site URL — used in SEO docs and the sitemap. */
-  siteUrl: "https://mohanadtawfik.lovable.app",
+  siteUrl: "https://mohanadtawfik.vercel.app",
   /**
    * CV download. The live site does not expose a CV yet — drop the real file
    * at public/cv.pdf and this link goes live as-is. Until then the hero CTA

@@ -108,7 +108,7 @@ Container `max-w-site` = 1216px, gutters 20/32px. Bento spans:
 
 The first pass shipped a correct design system with clearly-marked sample slots.
 The second pass migrated the site to **100% real content** scraped from the live
-portfolio (mohanadtawfik.lovable.app) without changing the design language:
+portfolio (mohanadtawfik.vercel.app) without changing the design language:
 
 - **Data layer**: profile, 8 projects (real links/statuses/metric badges), 5 roles,
   5 skill categories with the exact stacks, degree + award + 5 certifications,
@@ -203,49 +203,66 @@ overflow (0px measured at 320/375/414/768/1024/1280/1440).
 **Reduced motion**: verified — halo `display:none`, scroll progress removed,
 tilt transforms none, variants collapse to static; CSS block also kills
 `.hero-halo`/`.aurora`/`.pulse-dot` animations.
-
 ---
 
-## Addendum 4 — product-level refinement pass
+## Addendum 5 — Phase 1: design foundation (Vercel version)
 
-**Project data cleanup (audit findings)**
-- The hover quick-preview overlay on project cards re-rendered the status,
-  badge and tech chips already visible on the same card — removed, along with
-  its CSS. One label source per fact.
-- The Plants card carried a "Live Demo" chip while its action row already had
-  a real "Live demo" link — chip removed from the data (action kept).
-- Cards now follow the requested hierarchy: category, status, metric (only
-  when real), period, title, description, technologies, actions.
+**Scope rule.** Phase 1 builds the foundation only: tokens, typography,
+glass/bento class foundations, RTL polish, interaction states. Content,
+data, sections, components and architecture are untouched; zero new
+dependencies. **Colors are NOT part of this phase** — the approved dark +
+blue identity is preserved exactly; existing values were only organized
+into tokens.
 
-**Case-study dialog** (new, `ProjectDetail.jsx` + `useDialogA11y.js`)
-- Every project card gained a "Case study" action; the dialog renders ONLY
-  existing data: overview (summary), highlights, technology, and a result
-  block that appears exclusively for numeric metrics. Problem/Solution/
-  Architecture sections are intentionally absent — no such data exists and
-  nothing was invented. Private work shows its confidentiality status.
-- Focus trap, Escape, backdrop click, body scroll lock (position preserved),
-  focus restore to the trigger; banner reuses the card artwork; bilingual.
+**Domain migration.** Source of truth is the Vercel deployment
+(`https://mohanadtawfik.vercel.app/`). Adopted the owner's updated
+`index.html`, `robots.txt`, `sitemap.xml` verbatim, and swapped every
+remaining `lovable.app` URL in `profile.js`, i18n headers, README and
+docs. No content was changed.
 
-**Command palette** (new, `CommandPalette.jsx`)
-- Ctrl/Cmd+K (global), search field, ↑/↓/Home/End/↵/Esc, listbox/combobox
-  ARIA pattern, trapped focus, scroll position untouched. Commands: the seven
-  sections, Download CV, Switch language. Reuses `nav.*` labels — no new
-  section copy. Desktop-only trigger button (⌘K) in the navbar; the panel
-  itself is responsive.
+**Color tokens (preserved identity).** `@theme` in
+`src/styles/global.css` remains the single identity source: base
+`#050505`/`#080808`, surface `#101010`, elevated `#141414`, ink scale
+`#f5f5f5→#5e5e5e`, accent `#3B82F6` (new `--color-primary` is an alias of
+the same value), accent-light `#60A5FA`, hairlines white-alpha. New
+organizational tokens: success `#34d399` / warning `#FBBF24` / danger
+`#FF5C5C` (+ legacy `--color-error` alias), `--color-ring #60A5FA` (the
+focus color the UI already used), and light-mode placeholders
+(`--color-background-light #FFFFFF`, `--color-surface-light #F0F7FF`)
+that are unused while the UI is dark — no visual change. Shadows, glows,
+selection, scrollbar and every section's atmosphere keep their original
+values.
 
-**Hero signature visual** (new, `HeroSystem.jsx`)
-- Five capability nodes (API · AI · NLP · Automation · ERP) wired by dashed
-  SVG circuits drifting slowly around the spatial portrait. CSS/SVG only
-  (stroke-dashoffset + border-color), no listeners, no WebGL, aria-hidden,
-  md+ only (mobile keeps the portrait clean), static under reduced motion.
+**Typography.** Body → DM Sans (Inter kept as fallback), display stays
+Space Grotesk, new `--font-mono` → IBM Plex Mono applied to technical
+elements (`.cmd-kbd`, `.sys-node`), Arabic stack unchanged (IBM Plex Sans
+Arabic first under `[dir="rtl"]`, DM Sans added to fallbacks). Fonts are
+loaded in `index.html` and applied exclusively through the CSS token
+system — verified via computed styles.
 
-**Other refinements**
-- Skills flow chains gained a staggered accent wave (`--fi` delay) — CSS only.
-- Footer gained a quiet live-status line: "Open to work · Remote worldwide ·
-  Yemen · UTC+3" (all facts already on the site).
-- All new UI ships in EN and AR; verified: RTL layout, Arabic palette/modal
-  labels, focus management, reduced-motion kill list extended.
+**Glass foundation (reserved).** New `.glass-panel`, `.glass-card`,
+`.glass-pill` — near-black translucent surfaces with white hairlines,
+matching the existing navbar/chip language. Not yet applied to sections
+(Phase 2+ decides where); existing `.glass`, `.card*` classes unchanged.
 
-**Verified**: 0px horizontal overflow at 320/375/414/768/1024/1440, system
-nodes never clipped, no console errors, reduced-motion disables every new
-animation, palette fits at 375px.
+**Interaction states.** Focus ring standardized on `--color-ring`; added
+`.btn:disabled / [aria-disabled]` state (opacity + cursor + no transform,
+never color alone).
+
+**RTL/LTR.** Content-facing CSS was already logical (`start/end`,
+`inset-inline-start`, `ms/me`); the remaining physical decorations on the
+portrait frame (`depth-ring`, `depth-orb`) were converted to
+`-end-*`/`-start-*`. Decorative full-bleed atmosphere layers (auroras,
+beams, hero system nodes) stay physical by design — symmetric,
+`aria-hidden`, unaffected by direction.
+
+**Not changed (deliberately).** Palette, content, data, sections,
+components, architecture, dependencies, i18n mechanism, Framer Motion
+setup (`MotionConfig reducedMotion="user"` intact), SEO copy beyond the
+domain swap.
+
+**Verified.** Build clean; no console errors; computed styles confirm
+`#050505` base / `#3B82F6` accent / original glass values with DM Sans
+body, Space Grotesk headings, IBM Plex Mono kbd; 0px horizontal overflow
+at 320/375/768/1024/1440; Arabic RTL switches fonts correctly and
+overflows nowhere.

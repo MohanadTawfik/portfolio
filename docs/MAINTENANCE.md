@@ -2,7 +2,7 @@
 
 Everything personal lives in **`src/data/*.js`** and **`src/i18n/{en,ar}.js`**. No
 component hardcodes content. All facts on the site are already real — sourced from
-the live portfolio (mohanadtawfik.lovable.app) — so this guide is about *changing*
+the live portfolio (mohanadtawfik.vercel.app) — so this guide is about *changing*
 things safely, not replacing placeholders.
 
 > ✅ Done: identity, contacts, stats, projects, experience, skills, certifications,
@@ -24,7 +24,7 @@ things safely, not replacing placeholders.
 | `phoneDisplay` | "(+967) 775-132-702" | contact methods list (via i18n values) |
 | `whatsappPrefill` | English opener from the live site | pre-filled WhatsApp message |
 | `github` / `linkedin` | real public URLs | nav, contact, GitHub section |
-| `siteUrl` | https://mohanadtawfik.lovable.app | keep in sync with `index.html` canonical + sitemap |
+| `siteUrl` | https://mohanadtawfik.vercel.app | keep in sync with `index.html` canonical + sitemap |
 | `cvFile` | `./cv.pdf` | hero Download CV button (needs `public/cv.pdf`) |
 | `photo` | real portrait import (`src/assets/profile.webp`) | hero frame |
 | `timezone` | "Asia/Aden" | live local-time line in Contact |

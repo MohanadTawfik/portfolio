@@ -1,6 +1,6 @@
 /**
  * English dictionary — real copy sourced from the live portfolio
- * (mohanadtawfik.lovable.app). Numbers, dates and claims are the site owner's
+ * (mohanadtawfik.vercel.app). Numbers, dates and claims are the site owner's
  * own published statements; nothing here is estimated or invented.
  */
 const en = {

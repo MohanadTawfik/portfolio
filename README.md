@@ -7,7 +7,7 @@ Spatial atmosphere × single lavender accent × restrained motion. Bilingual
 
 > ✅ **Real content**: every fact on the site (identity, stats, projects, experience,
 > skills, certifications, links, profile photo, GitHub repositories) is sourced from
-> the live portfolio (mohanadtawfik.lovable.app) and lives in `src/data/` + `src/i18n/`.
+> the live portfolio (mohanadtawfik.vercel.app) and lives in `src/data/` + `src/i18n/`.
 > **One remaining item**: drop the real CV at `public/cv.pdf` — the hero "Download CV"
 > button already points there. See [docs/MAINTENANCE.md](docs/MAINTENANCE.md).
 
