@@ -8,10 +8,11 @@
  *  1. EN/AR i18n key parity
  *  2. Every data id has i18n copy in both languages (and no dead entries)
  *  3. Project categories/status values are canonical enums
- *  4. Confidential projects carry no links; open-source repos derive from
- *     the profile account root
+ *  4. Confidential projects carry no links; the GitHub deployment map only
+ *     contains https URLs derived from the profile account root
  *  5. Every navSection id exists as a rendered section id
  *  6. No component hardcodes account names / contact values
+ *  7. The GitHub service layer is unauthenticated (no tokens in client code)
  *
  * profile.js imports a .webp asset (Vite-only), so the three files that
  * form that import chain are copied to a temp dir with the asset import
@@ -39,12 +40,12 @@ writeFileSync(
     .replace(/^  photo,$/m, "")
 );
 writeFileSync(join(TMP, "projects.js"), readFileSync(join(SRC, "data/projects.js"), "utf-8"));
-writeFileSync(join(TMP, "repos.js"), readFileSync(join(SRC, "data/repos.js"), "utf-8"));
+writeFileSync(join(TMP, "deployments.js"), readFileSync(join(SRC, "data/deployments.js"), "utf-8"));
 
 /* --- load data + dictionaries --- */
 const { profile, githubRepoUrl } = await import(`${TMP}/profile.js`);
 const { projects, projectCategories } = await import(`${TMP}/projects.js`);
-const { githubRepos } = await import(`${TMP}/repos.js`);
+const { deploymentMap } = await import(`${TMP}/deployments.js`);
 const { experience } = await import(`../src/data/experience.js`);
 const { skills } = await import(`../src/data/skills.js`);
 const { credentials } = await import(`../src/data/certifications.js`);
@@ -76,7 +77,6 @@ console.log("\n2) data ids ⇄ i18n copy");
     ["experience.items", experience.map((e) => e.id)],
     ["expertise.cats", skills.map((s) => s.id)],
     ["credentials.items", [...credentials.education, ...credentials.certifications].map((c) => c.id)],
-    ["github.items", githubRepos.map((r) => r.id)],
   ];
   for (const [prefix, ids] of collections) {
     for (const [dict, name] of [[en, "EN"], [ar, "AR"]]) {
@@ -110,10 +110,13 @@ console.log("\n4) link policy (no fabrication)");
     if (p.links?.repo && !p.links.repo.startsWith("https://github.com/"))
       fail(`project ${p.id}: repo URL is not a GitHub URL`);
   });
-  githubRepos.forEach((r) => {
-    r.href === githubRepoUrl(r.name) || fail(`repo ${r.id}: href not derived from profile root`);
+  /* Deployment map: https-only URLs whose keys point at the account root. */
+  Object.entries(deploymentMap).forEach(([full, url]) => {
+    if (!url.startsWith("https://")) fail(`deployment ${full}: non-https URL ${url}`);
+    if (!full.startsWith(`${profile.githubUser}/`))
+      fail(`deployment ${full}: key not under the ${profile.githubUser} account`);
   });
-  ok("confidential work link-free; repo URLs derived from githubRepoUrl()");
+  ok("confidential work link-free; deployment map https-only, account-derived");
 }
 
 console.log("\n5) nav registry ⇄ rendered sections");
@@ -152,6 +155,21 @@ console.log("\n6) no hardcoded identity in components");
     }
   }
   ok("components free of hardcoded identity values");
+}
+
+console.log("\n7) GitHub service is unauthenticated");
+{
+  const service = readFileSync(join(SRC, "services/github.js"), "utf-8");
+  /Authorization/i.test(service) && fail("services/github.js sends an Authorization header");
+  /ghp_|github_pat_/i.test(service) && fail("services/github.js contains a token literal");
+  service.includes("api.github.com") || fail("services/github.js does not target the public API");
+  readdirSync(join(SRC, "components/github")).forEach((f) => {
+    const content = readFileSync(join(SRC, "components/github", f), "utf-8");
+    /api\.github\.com|Authorization|fetch\(/.test(content) &&
+      f !== "Github.jsx" &&
+      fail(`components/github/${f} calls the API directly — use services/github.js`);
+  });
+  ok("no tokens; API access confined to the service layer");
 }
 
 rmSync(TMP, { recursive: true, force: true });

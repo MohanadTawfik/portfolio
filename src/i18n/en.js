@@ -301,38 +301,49 @@ const en = {
     title: "Public contributions & open repositories.",
     subtitle:
       "Live public activity from @MohanadTawfik. Confidential client and private repositories are excluded.",
-    stats: { repos: "Public repos", followers: "Followers" },
     viewProfile: "View GitHub Profile",
     contributionTitle: "Public Contribution Graph",
     contributionAlt: "MohanadTawfik public GitHub contribution graph",
-    fallbackNotice: "Showing cached public repositories while GitHub API rate-limits requests.",
-    live: "Live",
+    fallbackNotice:
+      "Showing the last good snapshot while GitHub API rate-limits fresh requests.",
     updated: "Updated",
-    items: {
-      mohaseb: {
-        desc: "C# Windows Forms accounting & ERP suite with general ledger, sales, purchasing, inventory, and SQL Server.",
-        updated: "Nov 2026",
-      },
-      employees: {
-        desc: "Full-stack PHP & MySQL HR platform for employee records, attendance, assets, leave approvals, and RBAC.",
-        updated: "Nov 2026",
-      },
-      laundry: {
-        desc: "Bilingual AR/EN laundry service & order management web app with customer/staff portals and cart checkout.",
-        updated: "Nov 2026",
-      },
-      nabd: {
-        desc: "Flutter personal finance app to track income, expenses, financial goals, and spending analytics.",
-        updated: "Aug 2025",
-      },
-      plants: {
-        desc: "Interactive web guide for plant diseases built with React and Tailwind CSS, deployed on Vercel.",
-        updated: "May 2024",
-      },
-      ecommerce: {
-        desc: "PHP & MySQL e-commerce platform with product catalog, shopping cart, user profiles, and admin dashboard.",
-        updated: "May 2023",
-      },
+    loading: "Loading GitHub activity…",
+    dataSource:
+      "Live from the GitHub public API · public originals only · cached ~30 min",
+    externalHint: "(opens in a new tab)",
+    stats: {
+      repos: "Public repos",
+      followers: "Followers",
+      following: "Following",
+      stars: "Stars earned",
+      forks: "Forks",
+    },
+    filter: {
+      all: "All",
+      groupAria: "Filter repositories by language",
+    },
+    sort: {
+      label: "Sort repositories",
+      updated: "Recently updated",
+      stars: "Most starred",
+      forks: "Most forked",
+      name: "Alphabetical",
+    },
+    repo: {
+      public: "Public",
+      view: "View Repository",
+      liveDemo: "Live Demo",
+      noDescription: "No description provided.",
+    },
+    grid: {
+      summary: "Showing {{shown}} of {{total}} public repositories (forks excluded)",
+      empty: "No public repositories match this filter.",
+    },
+    error: {
+      title: "GitHub activity is temporarily unavailable.",
+      message:
+        "Public repository data could not be loaded right now. You can still browse everything directly on GitHub.",
+      viewProfile: "Visit GitHub Profile",
     },
   },
 

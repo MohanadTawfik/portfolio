@@ -508,3 +508,68 @@ GitHub API live data rendering with cache.
 summary of the portfolio's verified data, not the owner's designed CV
 document. If Mohanad has a preferred PDF, dropping it into `public/cv.pdf`
 replaces it with zero code changes (same path, same name).
+---
+
+## Addendum 10 — Phase 6: dynamic GitHub integration
+
+**Scope.** The GitHub section was rebuilt from a half-static block (live
+stats for two numbers + hardcoded 6-repo list) into a live GitHub-powered
+dashboard. Nothing outside the GitHub section changed: same identity,
+tokens, motion system, i18n architecture, RTL system.
+
+**Architecture (brief §19).**
+- `src/services/github.js` — the only module that calls the API:
+  unauthenticated public REST (`/users/{user}`, `/users/{user}/repos`),
+  8s timeout, session cache (`gh-integration-v1`) with a 30-min TTL and
+  true stale-while-revalidate; public originals only (`private` and `fork`
+  filtered out before leaving the service); helpers for totals, language
+  facets, demo-URL resolution and Intl date/number formatting.
+- `src/data/deployments.js` — centralized verified deployment map
+  (portfolio → mohanadtawfik.vercel.app, Mohanad-portfolio →
+  mohanadtawfik.lovable.app, diseases-of-plants → diseases-of-plants.vercel.app;
+  all three verified HTTP 200). A repository's own GitHub `homepage` field
+  is also trusted (owner-set) — the live section surfaced three additional
+  real deployments this way (Albaha, Vision-2030, Alrowad; all verified 200).
+- Components: `Github.jsx` (orchestrator), `GitHubStats`,
+  `GitHubContributionGraph` (rshah public graph, approved blue/dark
+  treatment, skeleton until load), `GitHubLanguageFilter` (derived from the
+  live set — no empty filters), `GitHubRepositoryGrid` (3/2/1 columns,
+  native-select sort: recently updated / stars / forks / alphabetical,
+  summary line doubles as the aria-live region), `GitHubRepositoryCard`
+  (name, Public badge, description or explicit "No description",
+  language dot, stars, forks, locale-aware relative updated time, View
+  Repository + Live Demo actions with external-link hints),
+  `GitHubSkeleton`, `GitHubErrorState`.
+- The static `src/data/repos.js` and `github.items` copy were removed —
+  new repositories and metadata changes appear automatically after cache
+  revalidation (≤30 min), no portfolio edits needed (brief §9).
+- `scripts/check_data.mjs` updated: deployments-map validation (https-only,
+  account-derived) and a new suite 7 asserting the service layer is
+  unauthenticated and API access stays out of UI components.
+
+**i18n.** `github` namespace rewritten in EN and AR (232 mirrored keys):
+stats (repos/followers/following/stars/forks), filter, sort, repo, grid
+summary with interpolation, loading, data-source caption, error copy.
+Repository names and descriptions come from GitHub verbatim; the section
+chrome is fully localized; dates and counts use Intl with the active locale.
+
+**Verified (QA).**
+- Live path: 18/18 real public repositories rendered (the account has no
+  public forks), chips HTML×5/PHP×3/Dart×2/JS×2/C#1/C++1/CSS1/TS1,
+  6 verified Live Demo links, stars-sort and language filters correct,
+  summary "Showing X of Y public repositories (forks excluded)".
+- Failure matrix (network route abort + expired fixture): no cache →
+  professional error state with Visit GitHub Profile; expired cache →
+  stale snapshot + "last good snapshot" notice (a notice bug — inverted
+  fromCache condition — was found and fixed in QA); fresh cache → instant
+  render, zero API calls.
+- Deterministic skeleton verification is impractical on a fast connection
+  (loading resolves < 400 ms); the component is build-verified and the
+  loading → error/loading → ready branches were both observed.
+- EN/AR both directions, 0 px horizontal overflow at
+  320/375/390/430/768/1024/1280/1440, keyboard-operable chips and select,
+  aria-pressed states, console clean, no purple anywhere (grep-audited),
+  no tokens in client code (suite 7), all other sections intact.
+- In-sandbox live tests repeatedly hit GitHub's unauthenticated IP rate
+  limit — which is precisely the failure mode the section is built to
+  degrade from; production visitors on their own IPs get the full 60 req/h.
